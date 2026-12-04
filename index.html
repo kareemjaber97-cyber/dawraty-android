@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دوراتي - الأستاذ كريم جابر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f5f5f5;font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;padding:22px 10px}
+header h1{color:#65c7ff;font-size:32px;margin:5px}
+header p{color:#aab8ca}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat,.panel,.student{background:#1c293c;border:1px solid #34445c;border-radius:14px;padding:15px;margin-bottom:14px}
+.stat{text-align:center}
+.stat strong{display:block;color:#65c7ff;font-size:24px;margin-top:8px}
+h2{font-size:19px;color:#65c7ff}
+input,button{font-family:inherit;font-size:16px}
+input{width:100%;padding:13px;margin:7px 0 13px;background:#101827;color:white;border:1px solid #465872;border-radius:9px}
+button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:bold}
+.add{background:#168c70;color:white;width:100%}
+.pay{background:#168c70;color:white}
+.edit{background:#2769ad;color:white}
+.delete{background:#a83c4a;color:white}
+.student h3{margin:0 0 12px;color:#fff;font-size:20px}
+.student p{color:#c5d0df;margin:9px 0}
+.amount{color:#ffce65;font-weight:bold;font-size:19px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.actions button{flex:1}
+.search{margin-top:8px}
+.empty{text-align:center;color:#9baabd;padding:25px}
+.small{font-size:13px;color:#9baabd}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 دوراتي</h1>
+<p>إدارة دورات الأستاذ كريم جابر</p>
+</header>
+
+<div class="stats">
+<div class="stat">عدد الطلاب<strong id="count">0</strong></div>
+<div class="stat">المبالغ المستحقة<strong id="total">0</strong></div>
+</div>
+
+<div class="panel">
+<h2>➕ إضافة طالب جديد</h2>
+<form id="studentForm">
+<label>اسم الطالب</label>
+<input id="name" required placeholder="اكتب اسم الطالب">
+<label>الصف الدراسي</label>
+<input id="grade" required placeholder="مثلاً: الثالث المتوسط">
+<label>تاريخ التسجيل</label>
+<input id="date" type="date" required>
+<label>الأجرة الشهرية (دينار)</label>
+<input id="fee" type="number" min="1" required placeholder="مثلاً: 25000">
+<button class="add" type="submit">حفظ وإضافة الطالب</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>👨‍🎓 قائمة الطلاب</h2>
+<input class="search" id="search" placeholder="ابحث عن طالب...">
+<div id="students"></div>
+</div>
+
+<p class="small">تطبيق دوراتي © الأستاذ كريم جابر</p>
+
+<script>
+const KEY="dawrati_students_v1";
+let students=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(students));
+ render();
+}
+
+function completedMonths(start,end=new Date()){
+ const s=new Date(start+"T12:00:00");
+ if(isNaN(s)||end<s)return 0;
+ let months=(end.getFullYear()-s.getFullYear())*12+
+ end.getMonth()-s.getMonth();
+ function anniversary(n){
+  const y=s.getFullYear()+Math.floor((s.getMonth()+n)/12);
+  const m=(s.getMonth()+n)%12;
+  const day=Math.min(s.getDate(),new Date(y,m+1,0).getDate());
+  return new Date(y,m,day,12);
+ }
+ while(months>0 && end<anniversary(months))months--;
+ while(end>=anniversary(months+1))months++;
+ return Math.max(0,months);
+}
+
+function money(n){
+ return Number(n).toLocaleString("en-US")+" د.ع";
+}
+
+document.getElementById("studentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ students.push({
+  id:Date.now().toString(),
+  name:document.getElementById("name").value.trim(),
+  grade:document.getElementById("grade").value.trim(),
+  date:document.getElementById("date").value,
+  fee:Number(document.getElementById("fee").value),
+  paid:0
+ });
+ save();
+ this.reset();
+ alert("تمت إضافة الطالب بنجاح");
+});
+
+function pay(id){
+ const s=students.find(x=>x.id===id);
+ const due=completedMonths(s.date)-s.paid;
+ if(due<=0){alert("لا توجد أجرة شهرية مستحقة حالياً");return;}
+ if(confirm("تأكيد تسديد شهر واحد بمبلغ "+money(s.fee)+"؟")){
+  s.paid++;
+  save();
+ }
+}
+
+function editStudent(id){
+ const s=students.find(x=>x.id===id);
+ const name=prompt("اسم الطالب",s.name);
+ if(name===null)return;
+ const grade=prompt("الصف الدراسي",s.grade);
+ if(grade===null)return;
+ const fee=prompt("الأجرة الشهرية بالدينار",s.fee);
+ if(fee===null)return;
+ if(!name.trim()||!grade.trim()||Number(fee)<=0){
+  alert("يرجى إدخال بيانات صحيحة");
+  return;
+ }
+ s.name=name.trim();
+ s.grade=grade.trim();
+ s.fee=Number(fee);
+ save();
+}
+
+function deleteStudent(id){
+ if(!confirm("هل تريد حذف هذا الطالب وجميع بياناته؟"))return;
+ students=students.filter(x=>x.id!==id);
+ save();
+}
+
+function render(){
+ const list=document.getElementById("students");
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ let total=0;
+ students.forEach(s=>{
+  total+=Math.max(0,completedMonths(s.date)-s.paid)*s.fee;
+ });
+ document.getElementById("count").textContent=students.length;
+ document.getElementById("total").textContent=money(total);
+
+ const shown=students.filter(s=>
+  s.name.toLowerCase().includes(q)||s.grade.toLowerCase().includes(q)
+ );
+ if(!shown.length){
+  list.innerHTML='<div class="empty">لا يوجد طلاب حالياً</div>';
+  return;
+ }
+ list.innerHTML=shown.map(s=>{
+  const months=completedMonths(s.date);
+  const due=Math.max(0,months-s.paid);
+  return `
+  <div class="student">
+   <h3>👤 ${escapeHTML(s.name)}</h3>
+   <p>الصف: ${escapeHTML(s.grade)}</p>
+   <p>تاريخ التسجيل: ${s.date}</p>
+   <p>الأجرة الشهرية: ${money(s.fee)}</p>
+   <p>الأشهر المكتملة: ${months}</p>
+   <p>الأشهر المسددة: ${s.paid}</p>
+   <p>الأشهر المتبقية: <b>${due}</b></p>
+   <p>المبلغ المطلوب: <span class="amount">${money(due*s.fee)}</span></p>
+   <div class="actions">
+    <button class="pay" onclick="pay('${s.id}')">تسديد شهر</button>
+    <button class="edit" onclick="editStudent('${s.id}')">تعديل</button>
+    <button class="delete" onclick="deleteStudent('${s.id}')">حذف</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
