@@ -1,0 +1,11 @@
+{
+  "name": "دوراتي - الأستاذ كريم جابر",
+  "short_name": "دوراتي",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}
