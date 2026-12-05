@@ -1,6 +1,8 @@
 {
+  "id": "./",
   "name": "دوراتي - الأستاذ كريم جابر",
   "short_name": "دوراتي",
+  "description": "برنامج إدارة الطلاب والاشتراكات والأقساط",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,13 +10,5 @@
   "theme_color": "#101827",
   "orientation": "portrait",
   "lang": "ar",
-  "dir": "rtl",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "dir": "rtl"
 }
