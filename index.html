@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,7 +14,7 @@ header p{color:#aab8ca}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat,.panel,.student{background:#1c293c;border:1px solid #34445c;border-radius:14px;padding:15px;margin-bottom:14px}
 .stat{text-align:center}
-.stat strong{display:block;color:#65c7ff;font-size:24px;margin-top:8px}
+.stat strong{display:block;color:#65c7ff;font-size:22px;margin-top:8px}
 h2{font-size:19px;color:#65c7ff}
 input,button{font-family:inherit;font-size:16px}
 input{width:100%;padding:13px;margin:7px 0 13px;background:#101827;color:white;border:1px solid #465872;border-radius:9px}
@@ -24,6 +25,7 @@ button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:b
 .delete{background:#a83c4a;color:white}
 .backup{background:#167bba;color:white;width:100%;margin-bottom:9px}
 .restore{background:#7653ad;color:white;width:100%}
+.history{background:#b47b27;color:white}
 .student h3{margin:0 0 12px;color:#fff;font-size:20px}
 .student p{color:#c5d0df;margin:9px 0}
 .amount{color:#ffce65;font-weight:bold;font-size:19px}
@@ -32,6 +34,11 @@ button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:b
 .search{margin-top:8px}
 .empty{text-align:center;color:#9baabd;padding:25px}
 .small{font-size:13px;color:#9baabd}
+.historyBox{background:#101827;border-radius:10px;padding:12px;margin-top:12px}
+.historyBox h4{color:#65c7ff;margin:5px 0 12px}
+.payment{border-bottom:1px solid #34445c;padding:9px 0}
+.payment:last-child{border:0}
+.payment span{display:block;color:#c5d0df;margin-top:5px;font-size:14px}
 </style>
 </head>
 <body>
@@ -44,6 +51,8 @@ button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:b
 <div class="stats">
 <div class="stat">عدد الطلاب<strong id="count">0</strong></div>
 <div class="stat">المبالغ المستحقة<strong id="total">0</strong></div>
+<div class="stat">إجمالي التسديدات<strong id="paidTotal">0</strong></div>
+<div class="stat">عدد الدفعات<strong id="paymentCount">0</strong></div>
 </div>
 
 <div class="panel">
@@ -51,7 +60,7 @@ button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:b
 <button class="backup" id="backupBtn">📥 تنزيل نسخة احتياطية</button>
 <button class="restore" id="restoreBtn">📤 استعادة نسخة احتياطية</button>
 <input type="file" id="backupFile" accept=".json,application/json" hidden>
-<p class="small">احفظ نسخة من بيانات الطلاب بشكل دوري، واحتفظ بالملف في مكان آمن.</p>
+<p class="small">احتفظ بنسخة احتياطية دورياً لحماية بيانات الطلاب والتسديدات.</p>
 </div>
 
 <div class="panel">
@@ -79,7 +88,17 @@ button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:b
 
 <script>
 const KEY="dawrati_students_v1";
-let students=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function normalizeStudent(s){
+ return {
+  ...s,
+  paid:Number(s.paid)||0,
+  history:Array.isArray(s.history)?s.history:[]
+ };
+}
+
+let students=JSON.parse(localStorage.getItem(KEY)||"[]")
+ .map(normalizeStudent);
 
 function save(){
  try{
@@ -95,12 +114,14 @@ function completedMonths(start,end=new Date()){
  if(isNaN(s)||end<s)return 0;
  let months=(end.getFullYear()-s.getFullYear())*12+
  end.getMonth()-s.getMonth();
+
  function anniversary(n){
   const y=s.getFullYear()+Math.floor((s.getMonth()+n)/12);
   const m=(s.getMonth()+n)%12;
   const day=Math.min(s.getDate(),new Date(y,m+1,0).getDate());
   return new Date(y,m,day,12);
  }
+
  while(months>0 && end<anniversary(months))months--;
  while(end>=anniversary(months+1))months++;
  return Math.max(0,months);
@@ -110,46 +131,76 @@ function money(n){
  return Number(n).toLocaleString("en-US")+" د.ع";
 }
 
+function today(){
+ const d=new Date();
+ const y=d.getFullYear();
+ const m=String(d.getMonth()+1).padStart(2,"0");
+ const day=String(d.getDate()).padStart(2,"0");
+ return y+"-"+m+"-"+day;
+}
+
 // إضافة طالب
 document.getElementById("studentForm").addEventListener("submit",function(e){
  e.preventDefault();
+
  students.push({
   id:Date.now().toString(),
   name:document.getElementById("name").value.trim(),
   grade:document.getElementById("grade").value.trim(),
   date:document.getElementById("date").value,
   fee:Number(document.getElementById("fee").value),
-  paid:0
+  paid:0,
+  history:[]
  });
+
  save();
  this.reset();
  alert("تمت إضافة الطالب بنجاح");
 });
 
-// تسديد شهر
+// تسديد شهر وتسجيل الدفعة
 function pay(id){
  const s=students.find(x=>x.id===id);
+ if(!s)return;
+
  const due=completedMonths(s.date)-s.paid;
- if(due<=0){alert("لا توجد أجرة شهرية مستحقة حالياً");return;}
+
+ if(due<=0){
+  alert("لا توجد أجرة شهرية مستحقة حالياً");
+  return;
+ }
+
  if(confirm("تأكيد تسديد شهر واحد بمبلغ "+money(s.fee)+"؟")){
   s.paid++;
+  s.history.push({
+   date:today(),
+   amount:Number(s.fee),
+   months:1
+  });
   save();
+  alert("تم تسجيل التسديد بنجاح");
  }
 }
 
 // تعديل طالب
 function editStudent(id){
  const s=students.find(x=>x.id===id);
+ if(!s)return;
+
  const name=prompt("اسم الطالب",s.name);
  if(name===null)return;
+
  const grade=prompt("الصف الدراسي",s.grade);
  if(grade===null)return;
+
  const fee=prompt("الأجرة الشهرية بالدينار",s.fee);
  if(fee===null)return;
+
  if(!name.trim()||!grade.trim()||Number(fee)<=0){
   alert("يرجى إدخال بيانات صحيحة");
   return;
  }
+
  s.name=name.trim();
  s.grade=grade.trim();
  s.fee=Number(fee);
@@ -163,12 +214,12 @@ function deleteStudent(id){
  save();
 }
 
-// تنزيل نسخة احتياطية
+// النسخ الاحتياطي
 document.getElementById("backupBtn").addEventListener("click",function(){
  try{
   const backup={
    app:"Dawrati",
-   version:1,
+   version:2,
    exportedAt:new Date().toISOString(),
    students:students
   };
@@ -181,7 +232,7 @@ document.getElementById("backupBtn").addEventListener("click",function(){
   const url=URL.createObjectURL(blob);
   const link=document.createElement("a");
   link.href=url;
-  link.download="Dawrati-Backup-"+new Date().toISOString().slice(0,10)+".json";
+  link.download="Dawrati-Backup-"+today()+".json";
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -193,14 +244,13 @@ document.getElementById("backupBtn").addEventListener("click",function(){
  }
 });
 
-// اختيار ملف الاستعادة
+// استعادة النسخة الاحتياطية
 const backupFile=document.getElementById("backupFile");
 
 document.getElementById("restoreBtn").addEventListener("click",function(){
  backupFile.click();
 });
 
-// استعادة البيانات
 backupFile.addEventListener("change",function(){
  const file=this.files[0];
  if(!file)return;
@@ -226,24 +276,34 @@ backupFile.addEventListener("change",function(){
     Number.isFinite(Number(s.fee)) &&
     Number(s.fee)>0 &&
     Number.isInteger(Number(s.paid)) &&
-    Number(s.paid)>=0
+    Number(s.paid)>=0 &&
+    (s.history===undefined || (
+     Array.isArray(s.history) &&
+     s.history.every(p=>
+      p &&
+      typeof p.date==="string" &&
+      !isNaN(Date.parse(p.date+"T12:00:00")) &&
+      Number.isFinite(Number(p.amount)) &&
+      Number(p.amount)>=0 &&
+      Number.isInteger(Number(p.months)) &&
+      Number(p.months)>0
+     )
+    ))
    );
 
-   if(!valid){
-    throw new Error("بيانات غير صحيحة");
-   }
+   if(!valid)throw new Error("بيانات غير صحيحة");
 
-   if(!confirm(
-    "سيتم استبدال بيانات الطلاب الحالية بالبيانات الموجودة في النسخة الاحتياطية. هل تريد المتابعة؟"
-   ))return;
+   if(!confirm("سيتم استبدال البيانات الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟"))return;
 
-   localStorage.setItem(KEY,JSON.stringify(imported));
-   students=imported;
+   const restored=imported.map(normalizeStudent);
+
+   localStorage.setItem(KEY,JSON.stringify(restored));
+   students=restored;
    render();
-   alert("تمت استعادة بيانات الطلاب بنجاح");
+   alert("تمت استعادة البيانات بنجاح");
 
   }catch(e){
-   alert("تعذر استعادة الملف. تأكد أنه نسخة احتياطية صحيحة من برنامج دوراتي.");
+   alert("تعذر استعادة الملف. تأكد من صحة النسخة الاحتياطية.");
   }finally{
    backupFile.value="";
   }
@@ -257,21 +317,29 @@ backupFile.addEventListener("change",function(){
  reader.readAsText(file);
 });
 
-// عرض الطلاب
+// عرض الطلاب والتسديدات
 function render(){
  const list=document.getElementById("students");
  const q=document.getElementById("search").value.trim().toLowerCase();
- let total=0;
+
+ let totalDue=0;
+ let totalPaid=0;
+ let paymentCount=0;
 
  students.forEach(s=>{
-  total+=Math.max(0,completedMonths(s.date)-s.paid)*s.fee;
+  totalDue+=Math.max(0,completedMonths(s.date)-s.paid)*s.fee;
+  totalPaid+=s.history.reduce((sum,p)=>sum+Number(p.amount),0);
+  paymentCount+=s.history.length;
  });
 
  document.getElementById("count").textContent=students.length;
- document.getElementById("total").textContent=money(total);
+ document.getElementById("total").textContent=money(totalDue);
+ document.getElementById("paidTotal").textContent=money(totalPaid);
+ document.getElementById("paymentCount").textContent=paymentCount;
 
  const shown=students.filter(s=>
-  s.name.toLowerCase().includes(q)||s.grade.toLowerCase().includes(q)
+  s.name.toLowerCase().includes(q)||
+  s.grade.toLowerCase().includes(q)
  );
 
  if(!shown.length){
@@ -282,17 +350,38 @@ function render(){
  list.innerHTML=shown.map(s=>{
   const months=completedMonths(s.date);
   const due=Math.max(0,months-s.paid);
+  const recorded=s.history.length;
+  const historyTotal=s.history.reduce((sum,p)=>sum+Number(p.amount),0);
+  const oldPayments=Math.max(0,s.paid-recorded);
+
+  const historyHTML=s.history.length
+   ?s.history.slice().reverse().map((p,i)=>`
+    <div class="payment">
+     <b>الدفعة ${s.history.length-i}</b>
+     <span>التاريخ: ${escapeHTML(p.date)}</span>
+     <span>المبلغ: ${money(p.amount)}</span>
+     <span>الأشهر المسددة: ${p.months}</span>
+    </div>
+   `).join("")
+   :'<p class="small">لا توجد دفعات مسجلة بالتفصيل حتى الآن.</p>';
 
   return `
   <div class="student">
    <h3>👤 ${escapeHTML(s.name)}</h3>
    <p>الصف: ${escapeHTML(s.grade)}</p>
-   <p>تاريخ التسجيل: ${s.date}</p>
+   <p>تاريخ التسجيل: ${escapeHTML(s.date)}</p>
    <p>الأجرة الشهرية: ${money(s.fee)}</p>
    <p>الأشهر المكتملة: ${months}</p>
    <p>الأشهر المسددة: ${s.paid}</p>
    <p>الأشهر المتبقية: <b>${due}</b></p>
    <p>المبلغ المطلوب: <span class="amount">${money(due*s.fee)}</span></p>
+   <div class="historyBox">
+    <h4>📋 سجل التسديدات</h4>
+    <p>عدد الدفعات المسجلة: ${recorded}</p>
+    <p>مجموع الدفعات المسجلة: <span class="amount">${money(historyTotal)}</span></p>
+    ${oldPayments>0?`<p class="small">دفعات سابقة غير مفصلة: ${oldPayments} شهر (من قبل إضافة سجل التسديدات)</p>`:""}
+    ${historyHTML}
+   </div>
    <div class="actions">
     <button class="pay" onclick="pay('${s.id}')">تسديد شهر</button>
     <button class="edit" onclick="editStudent('${s.id}')">تعديل</button>
