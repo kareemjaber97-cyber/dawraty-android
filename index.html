@@ -7,92 +7,25 @@
 <link rel="manifest" href="./manifest.json">
 <title>دوراتي - الأستاذ كريم جابر</title>
 <style>
-:root{
- --bg:#111111;--panel:#1d1d1f;--panel2:#262629;--red:#ed3038;
- --yellow:#ffc928;--white:#fff;--muted:#b8b8bd;--line:#39393d;
- --green:#25b879;--shadow:0 10px 28px rgba(0,0,0,.34)
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -15%,#3b2520 0,#171717 38%,var(--bg) 75%);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh;padding:14px}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.app{max-width:850px;margin:auto}
-header{text-align:center;padding:19px 8px 15px}
-.brand-icon{width:76px;height:76px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;font-size:39px;
- background:linear-gradient(145deg,#ffed8a,#ffc928 42%,#c98200);color:#3b2100;
- box-shadow:inset 3px 3px 7px #fff5b0,inset -5px -6px 10px #9b5e00,0 9px 20px #0009}
-header h1{margin:0;color:var(--yellow);font-size:30px;text-shadow:0 2px 0 #7a4700}
-header p{margin:7px 0 0;color:var(--muted);font-size:14px}
-.section-title{font-size:19px;margin:22px 2px 12px;color:var(--yellow)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat,.panel,.grade-card,.student{background:linear-gradient(145deg,#29292c,#1a1a1c);border:1px solid #414145;border-radius:17px;box-shadow:var(--shadow)}
-.stat{padding:15px 13px;min-height:108px;position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:#ffffff08;left:-18px;top:-20px}
-.stat .symbol{font-size:24px;display:block;margin-bottom:8px}
-.stat span{font-size:13px;color:#d0d0d3}
-.stat strong{display:block;color:var(--yellow);font-size:19px;margin-top:7px;overflow-wrap:anywhere}
-.stat.red strong{color:#ff6268}
-.panel{padding:16px;margin:14px 0}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h2{font-size:18px;color:var(--yellow);margin:0 0 13px}
-.section-head h2{margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grade-card{padding:15px 10px;text-align:center;min-height:145px;position:relative;overflow:hidden;transition:transform .15s}
-.grade-card:active{transform:scale(.97)}
-.grade-icon{width:61px;height:61px;margin:0 auto 10px;border-radius:19px;display:grid;place-items:center;font-size:31px;
- background:linear-gradient(145deg,#fff0a2,#ffc928 45%,#bb7200);color:#4a2900;
- box-shadow:inset 3px 3px 6px #fff8c9,inset -4px -5px 8px #9b5d00,0 7px 13px #0009}
-.grade-card strong{display:block;font-size:15px;color:#fff}
-.grade-card small{display:block;color:var(--muted);margin-top:6px}
-.grade-card .grade-income{color:var(--yellow);font-weight:bold}
-.btn{border-radius:11px;padding:12px 14px;font-weight:bold;color:#171717;background:linear-gradient(135deg,#ffe47c,var(--yellow));box-shadow:0 4px 0 #986600}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #986600}
-.btn.red{background:linear-gradient(135deg,#ff7378,var(--red));color:white;box-shadow:0 4px 0 #8e171c}
-.btn.dark{background:#343438;color:#fff;box-shadow:0 4px 0 #111;border:1px solid #555}
-.btn.green{background:linear-gradient(135deg,#5be0a7,#159b67);color:#052719;box-shadow:0 4px 0 #075d3d}
-.btn.purple{background:linear-gradient(135deg,#c8a5ff,#8050c9);color:white;box-shadow:0 4px 0 #492b78}
-.btn.full{width:100%;margin-top:8px}
-.btn.small{padding:9px 11px;font-size:13px;box-shadow:none}
-input,select{width:100%;padding:13px;margin:7px 0 12px;background:#111;color:white;border:1px solid #555;border-radius:11px;outline:none}
-input:focus,select:focus{border-color:var(--yellow)}
-label{font-size:13px;color:#ddd}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1}
-.student{padding:15px;margin:12px 0;border-right:4px solid var(--yellow)}
-.student.overdue{border-right-color:var(--red)}
-.student h3{font-size:18px;margin:0 0 10px}
-.student p{margin:8px 0;color:#d4d4d7;font-size:14px;line-height:1.5}
-.amount{color:var(--yellow);font-weight:bold}
-.status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;background:#153d2d;color:#74e5b1}
-.status.due{background:#4b2022;color:#ff9a9e}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.actions button{flex:1;min-width:85px}
-.historyBox{background:#111;border:1px solid #39393d;border-radius:12px;padding:11px;margin-top:12px}
-.historyBox h4{color:var(--yellow);margin:3px 0 10px}
-.payment{border-bottom:1px solid #38383b;padding:9px 0;font-size:13px;color:#ddd}
-.payment:last-child{border:0}
-.payment span{display:block;margin-top:5px;color:#bcbcc1}
-.empty{text-align:center;color:var(--muted);padding:25px 8px}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.toolbar>*{flex:1}
-.hidden{display:none!important}
-.notice{border:1px solid #7c3336;background:linear-gradient(135deg,#3a1d20,#241719);border-radius:13px;padding:12px;margin:10px 0;color:#ffd9da}
-.notice b{color:#ff777c}
-.backline{display:flex;align-items:center;gap:9px;margin:12px 0}
-.backline h2{margin:0}
-.footer{text-align:center;color:#888;font-size:12px;padding:25px 8px}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+:root{--bg:#101010;--panel:#1d1d1f;--panel2:#29292c;--gold:#d4af37;--gold2:#f4d675;--white:#fff;--muted:#bdbdc2;--line:#414145;--red:#ef4444;--green:#25b879;--shadow:0 10px 28px #0008}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:radial-gradient(circle at 50% -15%,#39301c 0,#171717 40%,var(--bg) 78%);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:850px;margin:auto}
+header{text-align:center;padding:18px 8px}.brand-icon{width:76px;height:76px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;font-size:39px;background:linear-gradient(145deg,#fff0a2,#d4af37 48%,#88620b);color:#3b2a00;box-shadow:inset 3px 3px 7px #fff8c9,inset -5px -6px 10px #765000,0 9px 20px #0009}
+header h1{margin:0;color:var(--gold2);font-size:30px;text-shadow:0 2px #5b4300}header p{margin:7px 0 0;color:var(--muted);font-size:14px}
+h2{font-size:18px;color:var(--gold2);margin:0 0 13px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{font-size:19px;margin:22px 2px 12px;color:var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.panel,.grade-card,.student{background:linear-gradient(145deg,#29292c,#1a1a1c);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:15px 13px;min-height:105px;position:relative}.stat .symbol{font-size:24px;display:block;margin-bottom:8px}.stat span{font-size:13px;color:#d0d0d3}.stat strong{display:block;color:var(--gold2);font-size:18px;margin-top:7px;overflow-wrap:anywhere}.stat.red strong{color:#ff777c}
+.panel{padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grade-card{padding:15px 10px;text-align:center;min-height:145px;position:relative}.grade-icon{width:61px;height:61px;margin:0 auto 10px;border-radius:19px;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,#fff0a2,#d4af37 48%,#88620b);color:#3b2a00;box-shadow:inset 3px 3px 6px #fff8c9,inset -4px -5px 8px #765000,0 7px 13px #0009}.grade-card strong{display:block;font-size:15px}.grade-card small{display:block;color:var(--muted);margin-top:6px}.grade-income{color:var(--gold2)!important;font-weight:bold}
+.btn{border-radius:11px;padding:12px 14px;font-weight:bold;color:#171717;background:linear-gradient(135deg,#f7e39a,var(--gold));box-shadow:0 4px 0 #80600d}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #80600d}.btn.red{background:linear-gradient(135deg,#ff777c,var(--red));color:white;box-shadow:0 4px 0 #8e171c}.btn.dark{background:#343438;color:#fff;box-shadow:0 4px 0 #111;border:1px solid #555}.btn.green{background:linear-gradient(135deg,#5be0a7,#159b67);color:#052719;box-shadow:0 4px 0 #075d3d}.btn.purple{background:linear-gradient(135deg,#c8a5ff,#8050c9);color:white;box-shadow:0 4px 0 #492b78}.btn.full{width:100%;margin-top:8px}.btn.small{padding:9px 11px;font-size:13px;box-shadow:none}
+input,select,textarea{width:100%;;padding:13px;margin:7px 0 12px;background:#111;color:white;border:1px solid #555;border-radius:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}label{font-size:13px;color:#ddd;display:block}
+.student{padding:15px;margin:12px 0;border-right:4px solid var(--gold)}.student.overdue{border-right-color:var(--red)}.student h3{font-size:18px;margin:0 0 10px}.student p{margin:8px 0;color:#d4d4d7;font-size:14px;line-height:1.5}.amount{color:var(--gold2);font-weight:bold}.status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;background:#153d2d;color:#74e5b1}.status.due{background:#4b2022;color:#ff9a9e}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1;min-width:90px}
+.historyBox{background:#111;border:1px solid #39393d;border-radius:12px;padding:11px;margin-top:12px}.historyBox h4{color:var(--gold2);margin:3px 0 10px}.payment{border-bottom:1px solid #38383b;padding:9px 0;font-size:13px;color:#ddd}.payment:last-child{border:0}.payment span{display:block;margin-top:5px;color:#bcbcc1}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}.small{font-size:12px;color:var(--muted);line-height:1.6}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar>*{flex:1}.hidden{display:none!important}.notice{border:1px solid #7c3336;background:linear-gradient(135deg,#3a1d20,#241719);border-radius:13px;padding:12px;margin:10px 0;color:#ffd9da}.notice b{color:#ff999d}.backline{display:flex;align-items:center;gap:9px;margin:12px 0}.backline h2{margin:0}.footer{text-align:center;color:#888;font-size:12px;padding:25px 8px}hr{border:0;border-top:1px solid var(--line);margin:15px 0}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.info-cell{background:#111;border:1px solid #39393d;border-radius:11px;padding:10px;min-width:0}.info-cell small{display:block;color:var(--muted);margin-bottom:5px}.info-cell b{overflow-wrap:anywhere}.gold-title{color:var(--gold2);margin:14px 0 9px;font-weight:bold}
 @media(min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:18px}}
 </style>
 </head>
-<body>
-<div class="app">
-<header>
- <div class="brand-icon">📚</div>
- <h1>دوراتي</h1>
- <p>إدارة دورات الأستاذ كريم جابر</p>
-</header>
+<body><div class="app">
+<header><div class="brand-icon">📚</div><h1>دوراتي</h1><p>إدارة دورات الأستاذ كريم جابر</p></header>
 
 <main id="homeView">
  <div class="stats">
@@ -101,199 +34,76 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <div class="stat red"><span class="symbol">🔔</span><span>المبالغ المستحقة حالياً</span><strong id="totalDue">0 د.ع</strong></div>
   <div class="stat"><span class="symbol">✅</span><span>إجمالي التسديدات</span><strong id="paidTotal">0 د.ع</strong></div>
  </div>
-
- <div class="section-head" style="margin-top:24px">
-  <h2>📚 الصفوف الدراسية</h2>
-  <button class="btn small" onclick="addGrade()">＋ إضافة صف</button>
- </div>
+ <div class="section-head" style="margin-top:24px"><h2>📚 الصفوف الدراسية</h2><button class="btn small" onclick="addGrade()">＋ إضافة صف</button></div>
  <div id="gradeGrid" class="grid"></div>
-
- <div class="panel">
-  <div class="section-head"><h2>🔔 التنبيهات المالية</h2><b id="alertCount" class="amount">0</b></div>
-  <div id="alertPreview"></div>
-  <button class="btn red full" onclick="showAlerts()">عرض جميع التنبيهات</button>
- </div>
-
- <div class="panel">
-  <h2>🧑‍🎓 جميع الطلاب</h2>
-  <p class="small">عرض وبحث في أسماء الطلاب من جميع الصفوف.</p>
-  <button class="btn full" onclick="showAllStudents()">فتح قائمة جميع الطلاب</button>
- </div>
-
- <div class="panel">
-  <h2>💾 النسخ الاحتياطي</h2>
-  <button class="btn full" id="backupBtn">📥 تنزيل نسخة احتياطية</button>
-  <button class="btn purple full" id="restoreBtn">📤 استعادة نسخة احتياطية</button>
-  <input type="file" id="backupFile" accept=".json,application/json" hidden>
-  <p class="small">احتفظ بنسخة احتياطية دورياً، خصوصاً قبل تحديث التطبيق.</p>
- </div>
-
- <div class="panel">
-  <h2>➕ إضافة طالب جديد</h2>
+ <div class="panel"><div class="section-head"><h2>🔔 التنبيهات المالية</h2><b id="alertCount" class="amount">0</b></div><div id="alertPreview"></div><button class="btn red full" onclick="showAlerts()">عرض جميع التنبيهات</button></div>
+ <div class="panel"><h2>🧑‍🎓 جميع الطلاب</h2><p class="small">بحث وإدارة الطلاب من جميع الصفوف.</p><button class="btn full" onclick="showAllStudents()">فتح قائمة جميع الطلاب</button></div>
+ <div class="panel"><h2>💾 النسخ الاحتياطي</h2><button class="btn full" id="backupBtn">📥 تنزيل نسخة احتياطية</button><button class="btn purple full" id="restoreBtn">📤 استعادة نسخة احتياطية</button><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="small">احتفظ بنسخة احتياطية دورياً، خصوصاً قبل تحديث التطبيق.</p></div>
+ <div class="panel"><h2>➕ إضافة طالب جديد</h2>
   <form id="studentForm">
-   <label>اسم الطالب</label><input id="name" required placeholder="اكتب اسم الطالب">
-   <label>الصف الدراسي</label><input id="grade" list="gradeOptions" required placeholder="مثلاً: الثالث المتوسط">
-   <datalist id="gradeOptions"></datalist>
-   <label>تاريخ التسجيل</label><input id="date" type="date" required>
-   <label>الأجرة الشهرية (دينار)</label><input id="fee" type="number" min="1" required placeholder="مثلاً: 25000">
+   <label>اسم الطالب (إجباري)</label><input id="name" required placeholder="اكتب اسم الطالب">
+   <label>الصف الدراسي (إجباري)</label><input id="grade" list="gradeOptions" required placeholder="مثلاً: الثالث المتوسط"><datalist id="gradeOptions"></datalist>
+   <label>تاريخ التسجيل (إجباري)</label><input id="date" type="date" required>
+   <label>الأجرة الشهرية بالدينار (إجباري)</label><input id="fee" type="number" min="1" step="1" required placeholder="مثلاً: 50000">
+   <hr><p class="small">المعلومات التالية اختيارية ويمكن إضافتها أو تعديلها لاحقاً.</p>
+   <label>رقم هاتف الطالب</label><input id="phone" type="tel" placeholder="رقم الهاتف">
+   <label>رقم هاتف ولي الأمر</label><input id="guardianPhone" type="tel" placeholder="رقم هاتف ولي الأمر">
+   <label>اسم المدرسة</label><input id="school" placeholder="اسم المدرسة">
+   <label>موقع السكن</label><input id="address" placeholder="المنطقة أو الحي">
+   <label>أقرب نقطة دالة للسكن</label><input id="landmark" placeholder="مثلاً: قرب المستشفى">
    <button class="btn full" type="submit">حفظ وإضافة الطالب</button>
   </form>
  </div>
 </main>
 
-<section id="listView" class="hidden">
- <div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2 id="listTitle">الطلاب</h2></div>
- <div class="panel">
-  <input id="search" placeholder="🔎 ابحث عن اسم طالب...">
-  <div id="students"></div>
- </div>
-</section>
-
-<section id="alertsView" class="hidden">
- <div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2>التنبيهات المالية</h2></div>
- <div class="panel"><div id="allAlerts"></div></div>
-</section>
-
-<div class="footer">دوراتي © الأستاذ كريم جابر</div>
-</div>
+<section id="listView" class="hidden"><div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2 id="listTitle">الطلاب</h2></div><div class="panel"><input id="search" placeholder="🔎 ابحث عن اسم طالب..."><div id="students"></div></div></section>
+<section id="profileView" class="hidden"><div class="backline"><button class="btn dark small" onclick="backToList()">→ رجوع</button><h2>ملف الطالب</h2></div><div id="profileContent"></div></section>
+<section id="alertsView" class="hidden"><div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2>التنبيهات المالية</h2></div><div class="panel"><div id="allAlerts"></div></div></section>
+<div class="footer">دوراتي © الأستاذ كريم جابر</div></div>
 
 <script>
-const KEY="dawrati_students_v1";
-const GRADES_KEY="dawrati_grades_v1";
-function normalizeStudent(s){return {...s,paid:Number(s.paid)||0,history:Array.isArray(s.history)?s.history:[]};}
-let students=[];
-try{students=JSON.parse(localStorage.getItem(KEY)||"[]").map(normalizeStudent);}catch(e){students=[];}
-let grades=[];
-try{grades=JSON.parse(localStorage.getItem(GRADES_KEY)||"[]");if(!Array.isArray(grades))grades=[];}catch(e){grades=[];}
+const KEY="dawrati_students_v1",GRADES_KEY="dawrati_grades_v1",ICONS_KEY="dawrati_grade_icons_v1";
+const DEFAULT_ICONS=["📘","📐","🧮","📚","✏️","🎓","📖","🏫","📝","🔢","🏆","📏"];
+function normalizeStudent(s){return {...s,paid:Number(s.paid)||0,fee:Number(s.fee)||0,history:Array.isArray(s.history)?s.history:[],debtBalance:Math.max(0,Number(s.debtBalance)||0),phone:s.phone||"",guardianPhone:s.guardianPhone||"",school:s.school||"",address:s.address||"",landmark:s.landmark||""};}
+let students=[];try{students=JSON.parse(localStorage.getItem(KEY)||"[]").map(normalizeStudent);}catch(e){students=[];}
+let grades=[];try{grades=JSON.parse(localStorage.getItem(GRADES_KEY)||"[]");if(!Array.isArray(grades))grades=[];}catch(e){grades=[];}
+let gradeIcons={};try{gradeIcons=JSON.parse(localStorage.getItem(ICONS_KEY)||"{}")||{};}catch(e){gradeIcons={};}
 students.forEach(s=>{if(s.grade&&!grades.includes(s.grade))grades.push(s.grade);});
-function save(){
- try{localStorage.setItem(KEY,JSON.stringify(students));localStorage.setItem(GRADES_KEY,JSON.stringify(grades));renderHome();if(!document.getElementById("listView").classList.contains("hidden"))renderStudents(currentFilter);}
- catch(e){alert("تعذر حفظ البيانات. لا تحذف التطبيق، وتأكد من مساحة التخزين.");}
-}
-function completedMonths(start,end=new Date()){
- const s=new Date(start+"T12:00:00");if(isNaN(s)||end<s)return 0;
- let months=(end.getFullYear()-s.getFullYear())*12+end.getMonth()-s.getMonth();
- function anniversary(n){const y=s.getFullYear()+Math.floor((s.getMonth()+n)/12),m=(s.getMonth()+n)%12,day=Math.min(s.getDate(),new Date(y,m+1,0).getDate());return new Date(y,m,day,12);}
- while(months>0&&end<anniversary(months))months--;
- while(end>=anniversary(months+1))months++;
- return Math.max(0,months);
-}
+let currentFilter={type:"all",grade:""},currentStudentId=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(students));localStorage.setItem(GRADES_KEY,JSON.stringify(grades));localStorage.setItem(ICONS_KEY,JSON.stringify(gradeIcons));renderHome();if(!document.getElementById("listView").classList.contains("hidden"))renderStudents(currentFilter);if(!document.getElementById("profileView").classList.contains("hidden")&&currentStudentId)renderProfile(currentStudentId);}catch(e){alert("تعذر حفظ البيانات. لا تحذف التطبيق، وتأكد من مساحة التخزين.");}}
+function completedMonths(start,end=new Date()){const s=new Date(start+"T12:00:00");if(isNaN(s)||end<s)return 0;let months=(end.getFullYear()-s.getFullYear())*12+end.getMonth()-s.getMonth();function anniversary(n){const y=s.getFullYear()+Math.floor((s.getMonth()+n)/12),m=(s.getMonth()+n)%12,day=Math.min(s.getDate(),new Date(y,m+1,0).getDate());return new Date(y,m,day,12);}while(months>0&&end<anniversary(months))months--;while(end>=anniversary(months+1))months++;return Math.max(0,months);}
 function money(n){return Number(n||0).toLocaleString("en-US")+" د.ع";}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function dueMonths(s){return Math.max(0,completedMonths(s.date)-Number(s.paid||0));}
-function totalDueFor(s){return dueMonths(s)*Number(s.fee||0);}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function iconFor(i){return ["📘","📐","🧮","📚","✏️","🎓","📖","🏫"][i%8];}
-function syncGrades(){
- students.forEach(s=>{if(s.grade&&!grades.includes(s.grade))grades.push(s.grade);});
- grades=grades.filter((g,i)=>grades.indexOf(g)===i);
- const dl=document.getElementById("gradeOptions");
- dl.innerHTML=grades.map(g=>`<option value="${escapeHTML(g)}"></option>`).join("");
-}
-function renderHome(){
- syncGrades();
- const monthly=students.reduce((a,s)=>a+Number(s.fee||0),0);
- const due=students.reduce((a,s)=>a+totalDueFor(s),0);
- const paid=students.reduce((a,s)=>a+s.history.reduce((x,p)=>x+Number(p.amount||0),0),0);
- document.getElementById("count").textContent=students.length;
- document.getElementById("monthlyIncome").textContent=money(monthly);
- document.getElementById("totalDue").textContent=money(due);
- document.getElementById("paidTotal").textContent=money(paid);
- const grid=document.getElementById("gradeGrid");
- if(!grades.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">أضف صفاً دراسياً أو أضف أول طالب ليظهر الصف هنا</div>';}
- else grid.innerHTML=grades.map((g,i)=>{
-  const arr=students.filter(s=>s.grade===g),income=arr.reduce((a,s)=>a+Number(s.fee||0),0);
-  const overdue=arr.filter(s=>dueMonths(s)>0).length;
-  return `<button class="grade-card" onclick="openGrade('${escapeHTML(g).replace(/'/g,"&#39;")}')">
-   <span class="grade-icon">${iconFor(i)}</span><strong>${escapeHTML(g)}</strong>
-   <small>${arr.length} طالب</small><small class="grade-income">شهرياً: ${money(income)}</small>
-   ${overdue?`<small style="color:#ff8589">🔔 ${overdue} عليهم مستحقات</small>`:""}
-  </button>`;
- }).join("");
- const late=students.filter(s=>dueMonths(s)>0);
- document.getElementById("alertCount").textContent=late.length;
- document.getElementById("alertPreview").innerHTML=late.length?late.slice(0,3).map(s=>`<div class="notice">🔔 <b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.grade)}<br>المتأخر: ${dueMonths(s)} شهر · ${money(totalDueFor(s))}</div>`).join(""):'<div class="empty">لا توجد مستحقات متأخرة حالياً 🎉</div>';
-}
-let currentFilter={type:"all",grade:""};
-function showView(which){
- ["homeView","listView","alertsView"].forEach(id=>document.getElementById(id).classList.add("hidden"));
- document.getElementById(which).classList.remove("hidden");
- window.scrollTo(0,0);
-}
+function monthlyDue(s){return dueMonths(s)*Number(s.fee||0);}
+function totalDueFor(s){return monthlyDue(s)+Number(s.debtBalance||0);}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function syncGrades(){students.forEach(s=>{if(s.grade&&!grades.includes(s.grade))grades.push(s.grade);});grades=grades.filter((g,i)=>grades.indexOf(g)===i);document.getElementById("gradeOptions").innerHTML=grades.map(g=>`<option value="${escapeHTML(g)}"></option>`).join("");}
+function iconFor(g,i){return gradeIcons[g]||DEFAULT_ICONS[i%DEFAULT_ICONS.length];}
+function renderHome(){syncGrades();const monthly=students.reduce((a,s)=>a+Number(s.fee||0),0),due=students.reduce((a,s)=>a+totalDueFor(s),0),paid=students.reduce((a,s)=>a+s.history.reduce((x,p)=>x+Number(p.amount||0),0),0);document.getElementById("count").textContent=students.length;document.getElementById("monthlyIncome").textContent=money(monthly);document.getElementById("totalDue").textContent=money(due);document.getElementById("paidTotal").textContent=money(paid);
+ const grid=document.getElementById("gradeGrid");if(!grades.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">أضف صفاً دراسياً أو أضف أول طالب ليظهر الصف هنا</div>'; }else grid.innerHTML=grades.map((g,i)=>{const arr=students.filter(s=>s.grade===g),income=arr.reduce((a,s)=>a+Number(s.fee||0),0),overdue=arr.filter(s=>totalDueFor(s)>0).length;return `<div class="grade-card"><button onclick="openGrade('${escapeHTML(g).replace(/'/g,"&#39;")}')" style="background:none;color:inherit;width:100%"><span class="grade-icon">${escapeHTML(iconFor(g,i))}</span><strong>${escapeHTML(g)}</strong><small>${arr.length} طالب</small><small class="grade-income">شهرياً: ${money(income)}</small>${overdue?`<small style="color:#ff8589">🔔 ${overdue} عليهم مستحقات</small>`:""}</button><button class="btn dark small" style="margin-top:8px" onclick="changeGradeIcon('${escapeHTML(g).replace(/'/g,"&#39;")}')">تغيير الأيقونة</button></div>`;}).join("");
+ const late=students.filter(s=>totalDueFor(s)>0);document.getElementById("alertCount").textContent=late.length;document.getElementById("alertPreview").innerHTML=late.length?late.slice(0,3).map(s=>`<div class="notice">🔔 <b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.grade)}<br>الأشهر المستحقة: ${dueMonths(s)} · الدين: ${money(s.debtBalance)}<br>الإجمالي: ${money(totalDueFor(s))}</div>`).join(""):'<div class="empty">لا توجد مستحقات متأخرة حالياً 🎉</div>';}
+function changeGradeIcon(g){const choices=DEFAULT_ICONS.concat(["🧑‍🎓","📊","🧠","🖊️","📒","🏫","⭐","💡"]);const current=iconFor(g,grades.indexOf(g));const chosen=prompt("اختر رقماً للأيقونة:\n"+choices.map((x,i)=>(i+1)+". "+x).join("\n"),String(Math.max(1,choices.indexOf(current)+1)));if(chosen===null)return;const n=Number(chosen);if(!Number.isInteger(n)||n<1||n>choices.length)return alert("رقم غير صحيح");gradeIcons[g]=choices[n-1];save();}
+function showView(which){["homeView","listView","profileView","alertsView"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById(which).classList.remove("hidden");window.scrollTo(0,0);}
 function goHome(){showView("homeView");renderHome();}
 function openGrade(g){currentFilter={type:"grade",grade:g};document.getElementById("listTitle").textContent=g;document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
 function showAllStudents(){currentFilter={type:"all",grade:""};document.getElementById("listTitle").textContent="جميع الطلاب";document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
-function showAlerts(){showView("alertsView");const arr=students.filter(s=>dueMonths(s)>0);document.getElementById("allAlerts").innerHTML=arr.length?arr.map(s=>`<div class="notice"><b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.grade)}<br>تاريخ التسجيل: ${escapeHTML(s.date)}<br>الأشهر المستحقة: ${dueMonths(s)}<br>المبلغ المطلوب: <b>${money(totalDueFor(s))}</b><div class="actions"><button class="btn green small" onclick="pay('${s.id}')">تسديد شهر</button></div></div>`).join(""):'<div class="empty">لا توجد تنبيهات مالية حالياً</div>';}
-function renderStudents(filter){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const arr=students.filter(s=>(filter.type==="all"||s.grade===filter.grade)&&(s.name.toLowerCase().includes(q)||s.grade.toLowerCase().includes(q)));
- const list=document.getElementById("students");
- if(!arr.length){list.innerHTML='<div class="empty">لا يوجد طلاب في هذا العرض</div>';return;}
- list.innerHTML=arr.map(s=>{
-  const months=completedMonths(s.date),due=dueMonths(s),history=s.history;
-  const historyTotal=history.reduce((a,p)=>a+Number(p.amount||0),0),oldPayments=Math.max(0,s.paid-history.reduce((a,p)=>a+Number(p.months||1),0));
-  const historyHTML=history.length?history.slice().reverse().map((p,i)=>`<div class="payment"><b>الدفعة ${history.length-i}</b><span>التاريخ: ${escapeHTML(p.date)}</span><span>المبلغ: ${money(p.amount)}</span><span>الأشهر المسددة: ${Number(p.months)||1}</span></div>`).join(""):'<p class="small">لا توجد دفعات مسجلة بالتفصيل.</p>';
-  return `<article class="student ${due>0?"overdue":""}">
-   <h3>👤 ${escapeHTML(s.name)}</h3>
-   <p>الصف: <b>${escapeHTML(s.grade)}</b></p>
-   <p>تاريخ التسجيل: ${escapeHTML(s.date)}</p>
-   <p>موعد التسديد القادم: ${escapeHTML(nextDueDate(s))}</p>
-   <p>الأجرة الشهرية: <span class="amount">${money(s.fee)}</span></p>
-   <p>الأشهر المكتملة: ${months} · الأشهر المسددة: ${s.paid}</p>
-   <p>الأشهر المستحقة: <b>${due}</b></p>
-   <p>المبلغ المطلوب: <span class="amount">${money(totalDueFor(s))}</span></p>
-   <p><span class="status ${due>0?"due":""}">${due>0?"🔔 يحتاج إلى تسديد":"✓ لا توجد مستحقات"}</span></p>
-   <div class="historyBox"><h4>📋 سجل التسديدات</h4><p class="small">عدد الدفعات المسجلة: ${history.length} · مجموعها: <span class="amount">${money(historyTotal)}</span></p>${oldPayments>0?`<p class="small">أشهر مسددة قديمة غير مفصلة: ${oldPayments}</p>`:""}${historyHTML}</div>
-   <div class="actions"><button class="btn green small" onclick="pay('${s.id}')">تسديد شهر</button><button class="btn dark small" onclick="editStudent('${s.id}')">تعديل</button><button class="btn red small" onclick="deleteStudent('${s.id}')">حذف</button></div>
-  </article>`;
- }).join("");
-}
-function nextDueDate(s){
- const start=new Date(s.date+"T12:00:00");if(isNaN(start))return "—";
- const n=Number(s.paid||0)+1,y=start.getFullYear()+Math.floor((start.getMonth()+n)/12),m=(start.getMonth()+n)%12,d=Math.min(start.getDate(),new Date(y,m+1,0).getDate());
- return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
-}
+function backToList(){showView("listView");renderStudents(currentFilter);}
+function showAlerts(){showView("alertsView");const arr=students.filter(s=>totalDueFor(s)>0);document.getElementById("allAlerts").innerHTML=arr.length?arr.map(s=>`<div class="notice"><b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.grade)}<br>تاريخ التسجيل: ${escapeHTML(s.date)}<br>الأشهر المستحقة: ${dueMonths(s)}<br>الدين الجزئي/السابق: ${money(s.debtBalance)}<br>إجمالي المطلوب: <b>${money(totalDueFor(s))}</b><div class="actions"><button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة شهر</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد الدين</button>`:""}</div></div>`).join(""):'<div class="empty">لا توجد تنبيهات مالية حالياً</div>';}
+function renderStudents(filter){const q=document.getElementById("search").value.trim().toLowerCase(),arr=students.filter(s=>(filter.type==="all"||s.grade===filter.grade)&&((s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q)));const list=document.getElementById("students");if(!arr.length){list.innerHTML='<div class="empty">لا يوجد طلاب في هذا العرض</div>';return;}list.innerHTML=arr.map(s=>{const due=dueMonths(s),history=s.history,historyTotal=history.reduce((a,p)=>a+Number(p.amount||0),0);return `<article class="student ${totalDueFor(s)>0?"overdue":""}"><h3><button onclick="openProfile('${s.id}')" style="background:none;color:#f4d675;font-weight:bold;font-size:18px;padding:0">👤 ${escapeHTML(s.name)}</button></h3><p>الصف: <b>${escapeHTML(s.grade)}</b></p><p>تاريخ التسجيل: ${escapeHTML(s.date)}</p><p>الأجرة الشهرية: <span class="amount">${money(s.fee)}</span></p><p>الأشهر المستحقة: <b>${due}</b> · المبلغ الشهري المستحق: <span class="amount">${money(monthlyDue(s))}</span></p><p>الدين المتبقي: <span style="color:${s.debtBalance>0?"#ff777c":"#74e5b1"};font-weight:bold">${money(s.debtBalance)}</span></p><p>إجمالي المطلوب: <span class="amount">${money(totalDueFor(s))}</span></p><p><span class="status ${totalDueFor(s)>0?"due":""}">${totalDueFor(s)>0?"🔔 عليه مستحقات":"✓ لا توجد مستحقات"}</span></p><div class="actions"><button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة شهر</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد الدين</button>`:""}<button class="btn dark small" onclick="openProfile('${s.id}')">الملف</button><button class="btn dark small" onclick="editStudent('${s.id}')">تعديل</button><button class="btn red small" onclick="deleteStudent('${s.id}')">حذف</button></div><div class="historyBox"><h4>📋 سجل التسديدات</h4><p class="small">عدد الدفعات: ${history.length} · مجموعها: <span class="amount">${money(historyTotal)}</span></p>${history.length?history.slice().reverse().map((p,i)=>`<div class="payment"><b>${escapeHTML(p.type==="debt"?"تسديد دين":p.type==="monthly-partial"?"تسديد جزئي لأجرة شهر":"تسديد أجرة شهر")}</b><span>التاريخ: ${escapeHTML(p.date)}</span><span>المبلغ: ${money(p.amount)}</span>${p.debtCreated?`<span>المبلغ الذي تحول إلى دين: ${money(p.debtCreated)}</span>`:""}</div>`).join(""):'<p class="small">لا توجد دفعات مسجلة.</p>'}</div></article>`;}).join("");}
+function nextDueDate(s){const start=new Date(s.date+"T12:00:00");if(isNaN(start))return "—";const n=Number(s.paid||0)+1,y=start.getFullYear()+Math.floor((start.getMonth()+n)/12),m=(start.getMonth()+n)%12,d=Math.min(start.getDate(),new Date(y,m+1,0).getDate());return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
+function openProfile(id){currentStudentId=id;renderProfile(id);showView("profileView");}
+function infoCell(label,value){return `<div class="info-cell"><small>${label}</small><b>${escapeHTML(value||"غير مضاف")}</b></div>`;}
+function renderProfile(id){const s=students.find(x=>x.id===id);if(!s)return;const hist=s.history.slice().reverse().map(p=>`<div class="payment"><b>${escapeHTML(p.type==="debt"?"تسديد دين":p.type==="monthly-partial"?"تسديد جزئي لأجرة شهر":"تسديد أجرة شهر")}</b><span>التاريخ: ${escapeHTML(p.date)}</span><span>المبلغ: ${money(p.amount)}</span>${p.debtCreated?`<span>دين مضاف: ${money(p.debtCreated)}</span>`:""}</div>`).join("");document.getElementById("profileContent").innerHTML=`<div class="panel"><h2>${escapeHTML(s.name)}</h2><div class="gold-title">المعلومات الشخصية</div><div class="profile-grid">${infoCell("اسم الطالب",s.name)}${infoCell("رقم هاتف الطالب",s.phone)}${infoCell("هاتف ولي الأمر",s.guardianPhone)}${infoCell("اسم المدرسة",s.school)}${infoCell("موقع السكن",s.address)}${infoCell("أقرب نقطة دالة",s.landmark)}</div><div class="gold-title">معلومات الدورة</div><div class="profile-grid">${infoCell("الصف الدراسي",s.grade)}${infoCell("موعد التسجيل",s.date)}${infoCell("الأجرة الشهرية",money(s.fee))}${infoCell("موعد الاستحقاق القادم",nextDueDate(s))}</div><div class="gold-title">الحسابات المالية</div><div class="profile-grid">${infoCell("الأشهر المستحقة",dueMonths(s))}${infoCell("المبلغ المستحق عن الأشهر",money(monthlyDue(s)))}${infoCell("الدين المتبقي",money(s.debtBalance))}${infoCell("إجمالي المطلوب",money(totalDueFor(s)))}</div><div class="actions"><button class="btn green" onclick="payMonthly('${s.id}')">تسديد أجرة شهر</button>${s.debtBalance>0?`<button class="btn red" onclick="payDebt('${s.id}')">تسديد الدين فقط</button>`:""}<button class="btn dark" onclick="editStudent('${s.id}')">تعديل المعلومات</button></div><div class="historyBox"><h4>سجل الدفعات</h4>${hist||'<p class="small">لا توجد دفعات مسجلة.</p>'}</div></div>`;}
+function payMonthly(id){const s=students.find(x=>x.id===id);if(!s)return;const months=dueMonths(s);if(months<=0)return alert("لا توجد أجرة شهرية مستحقة حالياً");const raw=prompt("أجرة الشهر: "+money(s.fee)+"\nأدخل المبلغ الذي دفعه الطالب (يمكن إدخال المبلغ كاملاً أو جزئياً):",String(s.fee));if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0||amount>s.fee)return alert("أدخل مبلغاً صحيحاً لا يتجاوز أجرة الشهر");const remainder=s.fee-amount;s.paid=Number(s.paid||0)+1;if(remainder>0)s.debtBalance=Number(s.debtBalance||0)+remainder;s.history.push({date:today(),amount,months:1,type:remainder>0?"monthly-partial":"monthly",debtCreated:remainder});save();alert(remainder>0?"تم تسجيل الدفعة الجزئية. مطلوب تسديد المتبقي: "+money(remainder):"تم تسجيل تسديد أجرة الشهر بالكامل.");}
+function payDebt(id){const s=students.find(x=>x.id===id);if(!s||s.debtBalance<=0)return alert("لا يوجد دين مستحق لهذا الطالب");const raw=prompt("الدين المتبقي: "+money(s.debtBalance)+"\nأدخل المبلغ الذي دفعه لتسديد الدين فقط:",String(s.debtBalance));if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0||amount>s.debtBalance)return alert("أدخل مبلغاً صحيحاً لا يتجاوز الدين المتبقي");s.debtBalance=Math.max(0,Number(s.debtBalance)-amount);s.history.push({date:today(),amount,type:"debt",months:0});save();alert(s.debtBalance>0?"تم تسجيل دفعة الدين. بقي: "+money(s.debtBalance):"تم تسديد الدين بالكامل.");}
 document.getElementById("search").addEventListener("input",()=>renderStudents(currentFilter));
-document.getElementById("studentForm").addEventListener("submit",function(e){
- e.preventDefault();const name=document.getElementById("name").value.trim(),grade=document.getElementById("grade").value.trim(),date=document.getElementById("date").value,fee=Number(document.getElementById("fee").value);
- if(!name||!grade||!date||fee<=0){alert("يرجى إكمال البيانات بصورة صحيحة");return;}
- students.push({id:Date.now().toString(),name,grade,date,fee,paid:0,history:[]});
- if(!grades.includes(grade))grades.push(grade);save();this.reset();alert("تمت إضافة الطالب بنجاح");
-});
+document.getElementById("studentForm").addEventListener("submit",function(e){e.preventDefault();const val=id=>document.getElementById(id).value.trim(),name=val("name"),grade=val("grade"),date=val("date"),fee=Number(val("fee"));if(!name||!grade||!date||fee<=0){alert("يرجى إكمال البيانات الإجبارية بصورة صحيحة");return;}students.push({id:Date.now().toString(),name,grade,date,fee,paid:0,history:[],debtBalance:0,phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark")});if(!grades.includes(grade))grades.push(grade);save();this.reset();alert("تمت إضافة الطالب بنجاح");});
 function addGrade(){const g=prompt("اكتب اسم الصف الدراسي الجديد:");if(g===null)return;if(!g.trim())return alert("اكتب اسم الصف");if(grades.includes(g.trim()))return alert("هذا الصف موجود مسبقاً");grades.push(g.trim());save();alert("تمت إضافة الصف");}
-function pay(id){
- const s=students.find(x=>x.id===id);if(!s)return;const due=dueMonths(s);if(due<=0)return alert("لا توجد أجرة شهرية مستحقة حالياً");
- if(confirm("تأكيد تسديد شهر واحد بمبلغ "+money(s.fee)+" للطالب "+s.name+"؟")){
-  s.paid++;s.history.push({date:today(),amount:Number(s.fee),months:1});save();
-  if(!document.getElementById("alertsView").classList.contains("hidden"))showAlerts();
-  alert("تم تسجيل التسديد بنجاح");
- }
-}
-function editStudent(id){
- const s=students.find(x=>x.id===id);if(!s)return;
- const name=prompt("اسم الطالب",s.name);if(name===null)return;
- const grade=prompt("الصف الدراسي",s.grade);if(grade===null)return;
- const fee=prompt("الأجرة الشهرية بالدينار",s.fee);if(fee===null)return;
- if(!name.trim()||!grade.trim()||Number(fee)<=0)return alert("يرجى إدخال بيانات صحيحة");
- s.name=name.trim();s.grade=grade.trim();s.fee=Number(fee);if(!grades.includes(s.grade))grades.push(s.grade);save();
-}
+function editStudent(id){const s=students.find(x=>x.id===id);if(!s)return;const ask=(label,key)=>prompt(label,s[key]||"");const name=ask("اسم الطالب","name");if(name===null)return;const grade=ask("الصف الدراسي","grade");if(grade===null)return;const date=ask("تاريخ التسجيل (YYYY-MM-DD)","date");if(date===null)return;const fee=ask("الأجرة الشهرية بالدينار","fee");if(fee===null)return;if(!name.trim()||!grade.trim()||!date.trim()||Number(fee)<=0)return alert("يرجى إدخال البيانات الإجبارية بصورة صحيحة");s.name=name.trim();s.grade=grade.trim();s.date=date.trim();s.fee=Number(fee);s.phone=ask("رقم هاتف الطالب","phone")??s.phone;s.guardianPhone=ask("رقم هاتف ولي الأمر","guardianPhone")??s.guardianPhone;s.school=ask("اسم المدرسة","school")??s.school;s.address=ask("موقع السكن","address")??s.address;s.landmark=ask("أقرب نقطة دالة","landmark")??s.landmark;if(!grades.includes(s.grade))grades.push(s.grade);save();}
 function deleteStudent(id){if(!confirm("هل تريد حذف هذا الطالب وجميع بياناته؟"))return;students=students.filter(x=>x.id!==id);save();}
-document.getElementById("backupBtn").addEventListener("click",function(){
- try{const backup={app:"Dawrati",version:3,exportedAt:new Date().toISOString(),students,grades};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Dawrati-Backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);alert("تم إنشاء النسخة الاحتياطية");}catch(e){alert("تعذر إنشاء النسخة الاحتياطية");}
-});
-const backupFile=document.getElementById("backupFile");
-document.getElementById("restoreBtn").addEventListener("click",()=>backupFile.click());
-backupFile.addEventListener("change",function(){
- const file=this.files[0];if(!file)return;const reader=new FileReader();
- reader.onload=()=>{try{const data=JSON.parse(reader.result),imported=Array.isArray(data)?data:data.students;if(!Array.isArray(imported))throw Error();
- const valid=imported.every(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&typeof s.grade==="string"&&typeof s.date==="string"&&!isNaN(Date.parse(s.date+"T12:00:00"))&&Number(s.fee)>0&&Number.isInteger(Number(s.paid))&&Number(s.paid)>=0&&(s.history===undefined||Array.isArray(s.history)));
- if(!valid)throw Error();if(!confirm("سيتم استبدال البيانات الحالية بالنسخة الاحتياطية. هل تريد المتابعة؟"))return;
- students=imported.map(normalizeStudent);grades=Array.isArray(data.grades)?data.grades:[];students.forEach(s=>{if(!grades.includes(s.grade))grades.push(s.grade);});save();alert("تمت استعادة البيانات بنجاح");
- }catch(e){alert("تعذر استعادة الملف. تأكد من صحة النسخة الاحتياطية.");}finally{backupFile.value="";}};
- reader.onerror=()=>{alert("تعذرت قراءة الملف");backupFile.value="";};reader.readAsText(file);
-});
-renderHome();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
-</script>
-</body>
-</html>
+document.getElementById("backupBtn").addEventListener("click",function(){try{const backup={app:"Dawrati",version:4,exportedAt:new Date().toISOString(),students,grades,gradeIcons};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Dawrati-Backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);alert("تم إنشاء النسخة الاحتياطية");}catch(e){alert("تعذر إنشاء النسخة الاحتياطية");}});
+const backupFile=document.getElementById("backupFile");document.getElementById("restoreBtn").addEventListener("click",()=>backupFile.click());
+backupFile.addEventListener("change",function(){const file=this.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result),imported=Array.isArray(data)?data:data.students;if(!Array.isArray(imported))throw Error();const valid=imported.every(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&typeof s.grade==="string"&&typeof s.date==="string"&&!isNaN(Date.parse(s.date+"T12:00:00"))&&Number(s.fee)>0&&Number.isInteger(Number(s.paid))&&Number(s.paid)>=0&&(s.history===undefined||Array.isArray(s.history)));if(!valid)throw Error();if(!confirm("سيتم استبدال البيانات الحالية بالنسخة الاحتياطية. هل تريد المتابعة؟"))return;students=imported.map(normalizeStudent);grades=Array.isArray(data.grades)?data.grades:[];gradeIcons=data.gradeIcons&&typeof data.gradeIcons==="object"?data.gradeIcons:{};students.forEach(s=>{if(!grades.includes(s.grade))grades.push(s.grade);});save();alert("تمت استعادة البيانات بنجاح");}catch(e){alert("تعذر استعادة الملف. تأكد من صحة النسخة الاحتياطية.");}finally{backupFile.value="";}};reader.onerror=()=>{alert("تعذرت قراءة الملف");backupFile.value="";};reader.readAsText(file);});
+renderHome();if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+</script></body></html>
