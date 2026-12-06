@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "dawrati-v4";
+const CACHE_NAME = "dawrati-v5";
 
 const FILES_TO_CACHE = [
   "./",
