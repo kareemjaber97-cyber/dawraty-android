@@ -28,6 +28,9 @@ input,select,textarea{width:100%;;padding:13px;margin:7px 0 12px;background:#111
 <header><div class="brand-icon">📚</div><h1>دوراتي</h1><p>إدارة دورات الأستاذ كريم جابر</p></header>
 
 <main id="homeView">
+ 
+<button class="btn full" onclick="openReports()">📊 التقارير المالية</button>
+
  <div class="stats">
   <div class="stat"><span class="symbol">🎓</span><span>عدد الطلاب الكلي</span><strong id="count">0</strong></div>
   <div class="stat"><span class="symbol">💰</span><span>إيراد شهر واحد المتوقع</span><strong id="monthlyIncome">0 د.ع</strong></div>
@@ -59,7 +62,27 @@ input,select,textarea{width:100%;;padding:13px;margin:7px 0 12px;background:#111
 <section id="listView" class="hidden"><div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2 id="listTitle">الطلاب</h2></div><div class="panel"><input id="search" placeholder="🔎 ابحث عن اسم طالب..."><div id="students"></div></div></section>
 <section id="profileView" class="hidden"><div class="backline"><button class="btn dark small" onclick="backToList()">→ رجوع</button><h2>ملف الطالب</h2></div><div id="profileContent"></div></section>
 <section id="alertsView" class="hidden"><div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2>التنبيهات المالية</h2></div><div class="panel"><div id="allAlerts"></div></div></section>
-<div class="footer">دوراتي © الأستاذ كريم جابر</div></div>
+
+<section id="reportsView" class="hidden">
+  <div class="backline">
+    <button class="btn dark small" onclick="goHome()">الرئيسية</button>
+  </div>
+
+  <div class="section-head">
+    <h2>📊 التقارير المالية</h2>
+  </div>
+
+  <div class="panel">
+    <label>اختر الشهر:</label>
+    <input type="month" id="reportMonth">
+    <button class="btn full" onclick="renderReports()">عرض التقرير</button>
+    <button class="btn full" onclick="window.print()">🖨️ طباعة التقرير</button>
+  </div>
+
+  <div id="reportContent"></div>
+</section>
+
+ <div class="footer">دوراتي © الأستاذ كريم جابر</div></div>
 
 <script>
 const KEY="dawrati_students_v1",GRADES_KEY="dawrati_grades_v1",ICONS_KEY="dawrati_grade_icons_v1";
@@ -84,8 +107,82 @@ function renderHome(){syncGrades();const monthly=students.reduce((a,s)=>a+Number
  const grid=document.getElementById("gradeGrid");if(!grades.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">أضف صفاً دراسياً أو أضف أول طالب ليظهر الصف هنا</div>'; }else grid.innerHTML=grades.map((g,i)=>{const arr=students.filter(s=>s.grade===g),income=arr.reduce((a,s)=>a+Number(s.fee||0),0),overdue=arr.filter(s=>totalDueFor(s)>0).length;return `<div class="grade-card"><button onclick="openGrade('${escapeHTML(g).replace(/'/g,"&#39;")}')" style="background:none;color:inherit;width:100%"><span class="grade-icon">${escapeHTML(iconFor(g,i))}</span><strong>${escapeHTML(g)}</strong><small>${arr.length} طالب</small><small class="grade-income">شهرياً: ${money(income)}</small>${overdue?`<small style="color:#ff8589">🔔 ${overdue} عليهم مستحقات</small>`:""}</button><button class="btn dark small" style="margin-top:8px" onclick="changeGradeIcon('${escapeHTML(g).replace(/'/g,"&#39;")}')">تغيير الأيقونة</button></div>`;}).join("");
  const late=students.filter(s=>totalDueFor(s)>0);document.getElementById("alertCount").textContent=late.length;document.getElementById("alertPreview").innerHTML=late.length?late.slice(0,3).map(s=>`<div class="notice">🔔 <b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.grade)}<br>الأشهر المستحقة: ${dueMonths(s)} · الدين: ${money(s.debtBalance)}<br>الإجمالي: ${money(totalDueFor(s))}</div>`).join(""):'<div class="empty">لا توجد مستحقات متأخرة حالياً 🎉</div>';}
 function changeGradeIcon(g){const choices=DEFAULT_ICONS.concat(["🧑‍🎓","📊","🧠","🖊️","📒","🏫","⭐","💡"]);const current=iconFor(g,grades.indexOf(g));const chosen=prompt("اختر رقماً للأيقونة:\n"+choices.map((x,i)=>(i+1)+". "+x).join("\n"),String(Math.max(1,choices.indexOf(current)+1)));if(chosen===null)return;const n=Number(chosen);if(!Number.isInteger(n)||n<1||n>choices.length)return alert("رقم غير صحيح");gradeIcons[g]=choices[n-1];save();}
-function showView(which){["homeView","listView","profileView","alertsView"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById(which).classList.remove("hidden");window.scrollTo(0,0);}
-function goHome(){showView("homeView");renderHome();}
+function showView(which){["homeView","listView","profileView","alertsView","reportsView"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==which));}
+
+function openReports(){
+  showView("reportsView");
+  const m=document.getElementById("reportMonth");
+  if(!m.value){
+    const d=new Date();
+    m.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+  }
+  renderReports();
+}
+
+function renderReports(){
+  const month=document.getElementById("reportMonth").value;
+  if(!month)return;
+
+  let received=0,monthlyReceived=0,debtReceived=0,transactions=0;
+
+  students.forEach(s=>{
+    (s.history||[]).forEach(p=>{
+      if(String(p.date||"").slice(0,7)===month){
+        const amount=Number(p.amount)||0;
+        received+=amount;
+        transactions++;
+        if(p.type==="debt") debtReceived+=amount;
+        else monthlyReceived+=amount;
+      }
+    });
+  });
+
+  let monthlyDueTotal=0,debtBalance=0;
+  students.forEach(s=>{
+    monthlyDueTotal+=monthlyDue(s);
+    debtBalance+=Number(s.debtBalance)||0;
+  });
+
+  let html=`
+    <div class="panel">
+      <h3>ملخص شهر ${month}</h3>
+      <p>إجمالي المبالغ المستلمة: <b>${money(received)}</b></p>
+      <p>تسديدات الأجور الشهرية: <b>${money(monthlyReceived)}</b></p>
+      <p>تسديدات الديون: <b>${money(debtReceived)}</b></p>
+      <p>عدد عمليات التسديد: <b>${transactions}</b></p>
+    </div>
+    <div class="panel">
+      <h3>الديون والمستحقات الحالية</h3>
+      <p>الأجور الشهرية المستحقة: <b>${money(monthlyDueTotal)}</b></p>
+      <p>الديون المتبقية: <b>${money(debtBalance)}</b></p>
+      <p>إجمالي المستحقات: <b>${money(monthlyDueTotal+debtBalance)}</b></p>
+    </div>
+    <div class="panel">
+      <h3>التقرير حسب الصف الدراسي</h3>
+  `;
+
+  grades.forEach(g=>{
+    const arr=students.filter(s=>s.grade===g);
+    const expected=arr.reduce((a,s)=>a+(Number(s.fee)||0),0);
+    const due=arr.reduce((a,s)=>a+monthlyDue(s),0);
+    const debt=arr.reduce((a,s)=>a+(Number(s.debtBalance)||0),0);
+
+    html+=`
+      <div class="info-cell">
+        <b>${escapeHTML(g)}</b>
+        <p>عدد الطلاب: ${arr.length}</p>
+        <p>الأجور الشهرية المتوقعة: ${money(expected)}</p>
+        <p>الأجور المستحقة: ${money(due)}</p>
+        <p>الديون: ${money(debt)}</p>
+      </div>
+    `;
+  });
+
+  html+="</div>";
+  document.getElementById("reportContent").innerHTML=html;
+}
+
+ function goHome(){showView("homeView");renderHome();}
 function openGrade(g){currentFilter={type:"grade",grade:g};document.getElementById("listTitle").textContent=g;document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
 function showAllStudents(){currentFilter={type:"all",grade:""};document.getElementById("listTitle").textContent="جميع الطلاب";document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
 function backToList(){showView("listView");renderStudents(currentFilter);}
