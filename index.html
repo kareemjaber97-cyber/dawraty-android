@@ -17,72 +17,139 @@ h2{font-size:18px;color:var(--gold2);margin:0 0 13px}.section-head{display:flex;
 .stat{padding:15px 13px;min-height:105px;position:relative}.stat .symbol{font-size:24px;display:block;margin-bottom:8px}.stat span{font-size:13px;color:#d0d0d3}.stat strong{display:block;color:var(--gold2);font-size:18px;margin-top:7px;overflow-wrap:anywhere}.stat.red strong{color:#ff777c}
 .panel{padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grade-card{padding:15px 10px;text-align:center;min-height:145px;position:relative}.grade-icon{width:61px;height:61px;margin:0 auto 10px;border-radius:19px;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,#fff0a2,#d4af37 48%,#88620b);color:#3b2a00;box-shadow:inset 3px 3px 6px #fff8c9,inset -4px -5px 8px #765000,0 7px 13px #0009}.grade-card strong{display:block;font-size:15px}.grade-card small{display:block;color:var(--muted);margin-top:6px}.grade-income{color:var(--gold2)!important;font-weight:bold}
 .btn{border-radius:11px;padding:12px 14px;font-weight:bold;color:#171717;background:linear-gradient(135deg,#f7e39a,var(--gold));box-shadow:0 4px 0 #80600d}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #80600d}.btn.red{background:linear-gradient(135deg,#ff777c,var(--red));color:white;box-shadow:0 4px 0 #8e171c}.btn.dark{background:#343438;color:#fff;box-shadow:0 4px 0 #111;border:1px solid #555}.btn.green{background:linear-gradient(135deg,#5be0a7,#159b67);color:#052719;box-shadow:0 4px 0 #075d3d}.btn.purple{background:linear-gradient(135deg,#c8a5ff,#8050c9);color:white;box-shadow:0 4px 0 #492b78}.btn.full{width:100%;margin-top:8px}.btn.small{padding:9px 11px;font-size:13px;box-shadow:none}
-input,select,textarea{width:100%;;padding:13px;margin:7px 0 12px;background:#111;color:white;border:1px solid #555;border-radius:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}label{font-size:13px;color:#ddd;display:block}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;background:#111;color:white;border:1px solid #555;border-radius:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}label{font-size:13px;color:#ddd;display:block}
 .student{padding:15px;margin:12px 0;border-right:4px solid var(--gold)}.student.overdue{border-right-color:var(--red)}.student h3{font-size:18px;margin:0 0 10px}.student p{margin:8px 0;color:#d4d4d7;font-size:14px;line-height:1.5}.amount{color:var(--gold2);font-weight:bold}.status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;background:#153d2d;color:#74e5b1}.status.due{background:#4b2022;color:#ff9a9e}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1;min-width:90px}
 .historyBox{background:#111;border:1px solid #39393d;border-radius:12px;padding:11px;margin-top:12px}.historyBox h4{color:var(--gold2);margin:3px 0 10px}.payment{border-bottom:1px solid #38383b;padding:9px 0;font-size:13px;color:#ddd}.payment:last-child{border:0}.payment span{display:block;margin-top:5px;color:#bcbcc1}
 .empty{text-align:center;color:var(--muted);padding:25px 8px}.small{font-size:12px;color:var(--muted);line-height:1.6}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar>*{flex:1}.hidden{display:none!important}.notice{border:1px solid #7c3336;background:linear-gradient(135deg,#3a1d20,#241719);border-radius:13px;padding:12px;margin:10px 0;color:#ffd9da}.notice b{color:#ff999d}.backline{display:flex;align-items:center;gap:9px;margin:12px 0}.backline h2{margin:0}.footer{text-align:center;color:#888;font-size:12px;padding:25px 8px}hr{border:0;border-top:1px solid var(--line);margin:15px 0}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.info-cell{background:#111;border:1px solid #39393d;border-radius:11px;padding:10px;min-width:0}.info-cell small{display:block;color:var(--muted);margin-bottom:5px}.info-cell b{overflow-wrap:anywhere}.gold-title{color:var(--gold2);margin:14px 0 9px;font-weight:bold}
 @media(min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:18px}}
+
+
+/* Dawrati compact redesign */
+body{padding:10px 10px 88px;background:radial-gradient(ellipse at 50% -15%,#443516 0,#171717 42%,#0c0c0e 100%)}
+.app{max-width:760px}
+.main-header{padding:8px 8px 16px}
+.main-header .brand-icon{width:48px;height:48px;border-radius:15px;font-size:25px;margin-bottom:7px}
+.main-header h1{font-size:25px;letter-spacing:.2px;color:#ffe7a0;text-shadow:0 1px 0 #fff0b8,0 2px 0 #a87916,0 4px 0 #694608,0 7px 12px #000; transform:perspective(180px) rotateX(5deg)}
+.main-header p{font-size:13px;color:#e1d1a5;margin-top:5px}
+.home-tools{display:flex;align-items:center;gap:9px;margin:4px 0 18px}
+.home-search-wrap{display:flex;align-items:center;gap:8px;flex:1;background:linear-gradient(145deg,#29292c,#171719);border:1px solid #66552d;border-radius:15px;padding:0 12px;box-shadow:inset 0 1px 5px #0008,0 5px 14px #0005}
+.home-search-wrap>span{font-size:25px;color:var(--gold2)}
+.home-search-wrap input{border:0!important;background:transparent!important;margin:0;padding:13px 2px;box-shadow:none!important}
+.icon-action{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:linear-gradient(145deg,#39332a,#1c1b19);border:1px solid #725b2c;color:#ffe7a0;font-size:20px;position:relative;box-shadow:0 4px 12px #0007}
+.alert-action i{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 4px;border-radius:20px;background:#e34b50;color:white;font-style:normal;font-size:10px;display:grid;place-items:center}
+.grade-heading{margin:0 2px 11px;align-items:baseline}
+.grade-heading h2{margin:0;font-size:16px}
+.grade-strip{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:4px 1px 14px;scroll-snap-type:x mandatory}
+.grade-strip .grade-card{flex:0 0 104px;min-height:106px;padding:10px 7px;border-radius:15px;scroll-snap-align:start;background:linear-gradient(145deg,#292725,#171717);border-color:#51462d}
+.grade-strip .grade-card>button:first-child{padding:0}
+.grade-strip .grade-icon{width:42px;height:42px;border-radius:13px;font-size:21px;margin:0 auto 7px}
+.grade-strip .grade-card strong{font-size:12px;line-height:1.35}
+.grade-strip .grade-card small{font-size:10px;margin-top:4px}
+.grade-strip .grade-card .grade-income{display:none}
+.grade-strip .grade-card>button.btn{font-size:10px;padding:5px 7px;margin-top:6px!important}
+.home-search-results{margin:-7px 0 14px;background:#1d1d1f;border:1px solid #574927;border-radius:14px;padding:8px}
+.home-result{display:block;width:100%;text-align:right;padding:10px;background:transparent;color:#fff;border-bottom:1px solid #39352a}
+.home-result:last-child{border-bottom:0}
+.home-result b{color:#ffe19a}.home-result small{display:block;color:#aaa;margin-top:3px}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#242321,#111);border-top:1px solid #78602b;box-shadow:0 -8px 25px #0009}
+.bottom-nav button{flex:1;max-width:100px;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:#c9c2b0;padding:2px 0}
+.bottom-nav button span{font-size:21px;line-height:25px;color:#f2d37e}
+.bottom-nav button small{font-size:10px;color:#c9c2b0}
+.bottom-nav button:active span{transform:scale(.92)}
+.modal{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modal.hidden{display:none!important}
+.modal-card{width:min(100%,560px);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#292725,#151515);border:1px solid #76602f;border-radius:22px 22px 15px 15px;padding:16px;box-shadow:0 15px 50px #000}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modal-head h2{margin:0}
+.modal-card input,.modal-card select,.modal-card textarea{background:#101012;border:1px solid #665a3e;border-radius:13px;padding:14px;margin:6px 0 13px}
+.modal-card input:focus,.modal-card select:focus,.modal-card textarea:focus{border-color:#f4d675;box-shadow:0 0 0 3px #d4af3722}
+.form-divider{color:#f4d675;font-size:12px;border-top:1px solid #51452b;padding-top:13px;margin:6px 0 12px}
+.modal-actions{display:flex;gap:9px;margin-top:10px}.modal-actions>*{flex:1}
+#settingsView .stats{margin-top:10px}
+#settingsView .stat{min-height:90px;padding:11px}
+#settingsView .stat .symbol{font-size:19px;margin-bottom:4px}
+#settingsView .stat span{font-size:11px}
+#settingsView .stat strong{font-size:14px}
+.listView,.profileView,.alertsView{padding-bottom:20px}
+body.printing{background:white!important;color:black!important;padding:0!important}
+@media print{
+ @page{size:auto;margin:12mm}
+ body.printing *{visibility:hidden!important}
+ body.printing header,body.printing header *,body.printing #homeView:not(.hidden),body.printing #homeView:not(.hidden) *,body.printing #listView:not(.hidden),body.printing #listView:not(.hidden) *,body.printing #profileView:not(.hidden),body.printing #profileView:not(.hidden) *,body.printing #alertsView:not(.hidden),body.printing #alertsView:not(.hidden) *{visibility:visible!important}
+ body.printing .bottom-nav,body.printing .icon-action,body.printing .actions,body.printing .backline button{display:none!important}
+ body.printing .app{max-width:none}
+ body.printing header{padding:0 0 10px}
+ body.printing header h1{color:#222!important;text-shadow:none!important}
+ body.printing header p{color:#555!important}
+ body.printing .student,body.printing .panel{box-shadow:none!important;background:white!important;color:black!important;border:1px solid #aaa!important;break-inside:avoid}
+ body.printing .student p,body.printing .small,body.printing .payment{color:#222!important}
+ body.printing .amount,body.printing h2,body.printing .student h3{color:#222!important}
+}
+
 </style>
 </head>
 <body><div class="app">
-<header><div class="brand-icon">📚</div><h1>دوراتي</h1><p>إدارة دورات الأستاذ كريم جابر</p></header>
+<header class="main-header">
+ <div class="brand-icon">📐</div>
+ <h1>دورات الرياضيات</h1>
+ <p>الأستاذ كريم جابر</p>
+</header>
 
 <main id="homeView">
- 
-<button class="btn full" onclick="openReports()">📊 التقارير المالية</button>
-
- <div class="stats">
-  <div class="stat"><span class="symbol">🎓</span><span>عدد الطلاب الكلي</span><strong id="count">0</strong></div>
-  <div class="stat"><span class="symbol">💰</span><span>إيراد شهر واحد المتوقع</span><strong id="monthlyIncome">0 د.ع</strong></div>
-  <div class="stat red"><span class="symbol">🔔</span><span>المبالغ المستحقة حالياً</span><strong id="totalDue">0 د.ع</strong></div>
-  <div class="stat"><span class="symbol">✅</span><span>إجمالي التسديدات</span><strong id="paidTotal">0 د.ع</strong></div>
+ <div class="home-tools">
+  <div class="home-search-wrap"><span>⌕</span><input id="homeSearch" type="search" placeholder="ابحث عن اسم الطالب..." autocomplete="off"></div>
+  <button class="icon-action alert-action" onclick="showAlerts()" aria-label="التنبيهات">🔔<i id="homeAlertCount">0</i></button>
  </div>
- <div class="section-head" style="margin-top:24px"><h2>📚 الصفوف الدراسية</h2><button class="btn small" onclick="addGrade()">＋ إضافة صف</button></div>
- <div id="gradeGrid" class="grid"></div>
- <div class="panel"><div class="section-head"><h2>🔔 التنبيهات المالية</h2><b id="alertCount" class="amount">0</b></div><div id="alertPreview"></div><button class="btn red full" onclick="showAlerts()">عرض جميع التنبيهات</button></div>
- <div class="panel"><h2>🧑‍🎓 جميع الطلاب</h2><p class="small">بحث وإدارة الطلاب من جميع الصفوف.</p><button class="btn full" onclick="showAllStudents()">فتح قائمة جميع الطلاب</button></div>
- <div class="panel"><h2>💾 النسخ الاحتياطي</h2><button class="btn full" id="backupBtn">📥 تنزيل نسخة احتياطية</button><button class="btn purple full" id="restoreBtn">📤 استعادة نسخة احتياطية</button><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="small">احتفظ بنسخة احتياطية دورياً، خصوصاً قبل تحديث التطبيق.</p></div>
- <div class="panel"><h2>➕ إضافة طالب جديد</h2>
+ <div id="homeSearchResults" class="home-search-results hidden"></div>
+ <div class="section-head grade-heading"><h2>الصفوف الدراسية</h2><span class="small">اختر الصف لعرض طلابه</span></div>
+ <div id="gradeGrid" class="grid grade-strip"></div>
+</main>
+
+<section id="studentModal" class="modal hidden" aria-label="إضافة طالب">
+ <div class="modal-card">
+  <div class="modal-head"><h2>إضافة طالب جديد</h2><button class="icon-action" type="button" onclick="closeStudentModal()">✕</button></div>
   <form id="studentForm">
    <label>اسم الطالب (إجباري)</label><input id="name" required placeholder="اكتب اسم الطالب">
    <label>الصف الدراسي (إجباري)</label><input id="grade" list="gradeOptions" required placeholder="مثلاً: الثالث المتوسط"><datalist id="gradeOptions"></datalist>
    <label>تاريخ التسجيل (إجباري)</label><input id="date" type="date" required>
    <label>الأجرة الشهرية بالدينار (إجباري)</label><input id="fee" type="number" min="1" step="1" required placeholder="مثلاً: 50000">
-   <hr><p class="small">المعلومات التالية اختيارية ويمكن إضافتها أو تعديلها لاحقاً.</p>
+   <div class="form-divider">معلومات إضافية اختيارية</div>
    <label>رقم هاتف الطالب</label><input id="phone" type="tel" placeholder="رقم الهاتف">
    <label>رقم هاتف ولي الأمر</label><input id="guardianPhone" type="tel" placeholder="رقم هاتف ولي الأمر">
    <label>اسم المدرسة</label><input id="school" placeholder="اسم المدرسة">
    <label>موقع السكن</label><input id="address" placeholder="المنطقة أو الحي">
    <label>أقرب نقطة دالة للسكن</label><input id="landmark" placeholder="مثلاً: قرب المستشفى">
-   <button class="btn full" type="submit">حفظ وإضافة الطالب</button>
+   <div class="modal-actions"><button class="btn dark" type="button" onclick="closeStudentModal()">إلغاء</button><button class="btn full" type="submit">حفظ الطالب</button></div>
   </form>
  </div>
-</main>
+</section>
+
+<section id="settingsView" class="hidden">
+ <div class="backline"><button class="btn dark small" onclick="goHome()">← الرئيسية</button><h2>الإعدادات</h2></div>
+ <div class="panel"><h2>ملخص الدورات</h2>
+  <div class="stats">
+   <div class="stat"><span class="symbol">🎓</span><span>عدد الطلاب الكلي</span><strong id="count">0</strong></div>
+   <div class="stat"><span class="symbol">💰</span><span>الإيراد الشهري المتوقع</span><strong id="monthlyIncome">0 د.ع</strong></div>
+   <div class="stat red"><span class="symbol">🔔</span><span>المبالغ المستحقة</span><strong id="totalDue">0 د.ع</strong></div>
+   <div class="stat"><span class="symbol">✅</span><span>إجمالي التسديدات</span><strong id="paidTotal">0 د.ع</strong></div>
+  </div>
+ </div>
+ <div class="panel"><h2>النسخ الاحتياطي والاستعادة</h2><button class="btn full" id="backupBtn">تنزيل نسخة احتياطية</button><button class="btn purple full" id="restoreBtn">استعادة نسخة احتياطية</button><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="small">احتفظ بنسخة احتياطية دورياً، خصوصاً قبل تحديث التطبيق.</p></div>
+ <div class="panel"><h2>إدارة الصفوف</h2><button class="btn full" onclick="addGrade()">إضافة صف دراسي</button></div>
+</section>
+
+<nav class="bottom-nav" aria-label="القائمة الرئيسية">
+ <button onclick="goHome()" aria-label="الرئيسية"><span>⌂</span><small>الرئيسية</small></button>
+ <button onclick="openStudentModal()" aria-label="إضافة طالب"><span>＋</span><small>إضافة</small></button>
+ <button onclick="addGrade()" aria-label="إضافة صف"><span>▦</span><small>صف جديد</small></button>
+ <button onclick="printCurrent()" aria-label="طباعة"><span>▤</span><small>طباعة</small></button>
+ <button onclick="showSettings()" aria-label="الإعدادات"><span>⚙</span><small>الإعدادات</small></button>
+</nav>
 
 <section id="listView" class="hidden"><div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2 id="listTitle">الطلاب</h2></div><div class="panel"><input id="search" placeholder="🔎 ابحث عن اسم طالب..."><div id="students"></div></div></section>
 <section id="profileView" class="hidden"><div class="backline"><button class="btn dark small" onclick="backToList()">→ رجوع</button><h2>ملف الطالب</h2></div><div id="profileContent"></div></section>
 <section id="alertsView" class="hidden"><div class="backline"><button class="btn dark small" onclick="goHome()">→ الرئيسية</button><h2>التنبيهات المالية</h2></div><div class="panel"><div id="allAlerts"></div></div></section>
-
-<section id="reportsView" class="hidden">
-  <div class="backline">
-    <button class="btn dark small" onclick="goHome()">الرئيسية</button>
-  </div>
-
-  <div class="section-head">
-    <h2>📊 التقارير المالية</h2>
-  </div>
-
-  <div class="panel">
-    <label>اختر الشهر:</label>
-    <input type="month" id="reportMonth">
-    <button class="btn full" onclick="renderReports()">عرض التقرير</button>
-    <button class="btn full" onclick="window.print()">🖨️ طباعة التقرير</button>
-  </div>
-
-  <div id="reportContent"></div>
-</section>
-
- <div class="footer">دوراتي © الأستاذ كريم جابر</div></div>
+<div class="footer">دوراتي © الأستاذ كريم جابر</div></div>
 
 <script>
 const KEY="dawrati_students_v1",GRADES_KEY="dawrati_grades_v1",ICONS_KEY="dawrati_grade_icons_v1";
@@ -105,84 +172,14 @@ function syncGrades(){students.forEach(s=>{if(s.grade&&!grades.includes(s.grade)
 function iconFor(g,i){return gradeIcons[g]||DEFAULT_ICONS[i%DEFAULT_ICONS.length];}
 function renderHome(){syncGrades();const monthly=students.reduce((a,s)=>a+Number(s.fee||0),0),due=students.reduce((a,s)=>a+totalDueFor(s),0),paid=students.reduce((a,s)=>a+s.history.reduce((x,p)=>x+Number(p.amount||0),0),0);document.getElementById("count").textContent=students.length;document.getElementById("monthlyIncome").textContent=money(monthly);document.getElementById("totalDue").textContent=money(due);document.getElementById("paidTotal").textContent=money(paid);
  const grid=document.getElementById("gradeGrid");if(!grades.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">أضف صفاً دراسياً أو أضف أول طالب ليظهر الصف هنا</div>'; }else grid.innerHTML=grades.map((g,i)=>{const arr=students.filter(s=>s.grade===g),income=arr.reduce((a,s)=>a+Number(s.fee||0),0),overdue=arr.filter(s=>totalDueFor(s)>0).length;return `<div class="grade-card"><button onclick="openGrade('${escapeHTML(g).replace(/'/g,"&#39;")}')" style="background:none;color:inherit;width:100%"><span class="grade-icon">${escapeHTML(iconFor(g,i))}</span><strong>${escapeHTML(g)}</strong><small>${arr.length} طالب</small><small class="grade-income">شهرياً: ${money(income)}</small>${overdue?`<small style="color:#ff8589">🔔 ${overdue} عليهم مستحقات</small>`:""}</button><button class="btn dark small" style="margin-top:8px" onclick="changeGradeIcon('${escapeHTML(g).replace(/'/g,"&#39;")}')">تغيير الأيقونة</button></div>`;}).join("");
- const late=students.filter(s=>totalDueFor(s)>0);document.getElementById("alertCount").textContent=late.length;document.getElementById("alertPreview").innerHTML=late.length?late.slice(0,3).map(s=>`<div class="notice">🔔 <b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.grade)}<br>الأشهر المستحقة: ${dueMonths(s)} · الدين: ${money(s.debtBalance)}<br>الإجمالي: ${money(totalDueFor(s))}</div>`).join(""):'<div class="empty">لا توجد مستحقات متأخرة حالياً 🎉</div>';}
+ const late=students.filter(s=>totalDueFor(s)>0);document.getElementById("homeAlertCount").textContent=late.length;}
 function changeGradeIcon(g){const choices=DEFAULT_ICONS.concat(["🧑‍🎓","📊","🧠","🖊️","📒","🏫","⭐","💡"]);const current=iconFor(g,grades.indexOf(g));const chosen=prompt("اختر رقماً للأيقونة:\n"+choices.map((x,i)=>(i+1)+". "+x).join("\n"),String(Math.max(1,choices.indexOf(current)+1)));if(chosen===null)return;const n=Number(chosen);if(!Number.isInteger(n)||n<1||n>choices.length)return alert("رقم غير صحيح");gradeIcons[g]=choices[n-1];save();}
-function showView(which){["homeView","listView","profileView","alertsView","reportsView"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==which));}
-
-function openReports(){
-  showView("reportsView");
-  const m=document.getElementById("reportMonth");
-  if(!m.value){
-    const d=new Date();
-    m.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
-  }
-  renderReports();
-}
-
-function renderReports(){
-  const month=document.getElementById("reportMonth").value;
-  if(!month)return;
-
-  let received=0,monthlyReceived=0,debtReceived=0,transactions=0;
-
-  students.forEach(s=>{
-    (s.history||[]).forEach(p=>{
-      if(String(p.date||"").slice(0,7)===month){
-        const amount=Number(p.amount)||0;
-        received+=amount;
-        transactions++;
-        if(p.type==="debt") debtReceived+=amount;
-        else monthlyReceived+=amount;
-      }
-    });
-  });
-
-  let monthlyDueTotal=0,debtBalance=0;
-  students.forEach(s=>{
-    monthlyDueTotal+=monthlyDue(s);
-    debtBalance+=Number(s.debtBalance)||0;
-  });
-
-  let html=`
-    <div class="panel">
-      <h3>ملخص شهر ${month}</h3>
-      <p>إجمالي المبالغ المستلمة: <b>${money(received)}</b></p>
-      <p>تسديدات الأجور الشهرية: <b>${money(monthlyReceived)}</b></p>
-      <p>تسديدات الديون: <b>${money(debtReceived)}</b></p>
-      <p>عدد عمليات التسديد: <b>${transactions}</b></p>
-    </div>
-    <div class="panel">
-      <h3>الديون والمستحقات الحالية</h3>
-      <p>الأجور الشهرية المستحقة: <b>${money(monthlyDueTotal)}</b></p>
-      <p>الديون المتبقية: <b>${money(debtBalance)}</b></p>
-      <p>إجمالي المستحقات: <b>${money(monthlyDueTotal+debtBalance)}</b></p>
-    </div>
-    <div class="panel">
-      <h3>التقرير حسب الصف الدراسي</h3>
-  `;
-
-  grades.forEach(g=>{
-    const arr=students.filter(s=>s.grade===g);
-    const expected=arr.reduce((a,s)=>a+(Number(s.fee)||0),0);
-    const due=arr.reduce((a,s)=>a+monthlyDue(s),0);
-    const debt=arr.reduce((a,s)=>a+(Number(s.debtBalance)||0),0);
-
-    html+=`
-      <div class="info-cell">
-        <b>${escapeHTML(g)}</b>
-        <p>عدد الطلاب: ${arr.length}</p>
-        <p>الأجور الشهرية المتوقعة: ${money(expected)}</p>
-        <p>الأجور المستحقة: ${money(due)}</p>
-        <p>الديون: ${money(debt)}</p>
-      </div>
-    `;
-  });
-
-  html+="</div>";
-  document.getElementById("reportContent").innerHTML=html;
-}
-
- function goHome(){showView("homeView");renderHome();}
+function showView(which){["homeView","listView","profileView","alertsView","settingsView"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById(which).classList.remove("hidden");window.scrollTo(0,0);}
+function goHome(){showView("homeView");renderHome();document.getElementById("homeSearch").value="";document.getElementById("homeSearchResults").classList.add("hidden");}
+function showSettings(){showView("settingsView");renderHome();}
+function openStudentModal(){document.getElementById("studentModal").classList.remove("hidden");setTimeout(()=>document.getElementById("name").focus(),100);}
+function closeStudentModal(){document.getElementById("studentModal").classList.add("hidden");}
+function printCurrent(){document.body.classList.add("printing");window.print();setTimeout(()=>document.body.classList.remove("printing"),700);}
 function openGrade(g){currentFilter={type:"grade",grade:g};document.getElementById("listTitle").textContent=g;document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
 function showAllStudents(){currentFilter={type:"all",grade:""};document.getElementById("listTitle").textContent="جميع الطلاب";document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
 function backToList(){showView("listView");renderStudents(currentFilter);}
@@ -195,7 +192,8 @@ function renderProfile(id){const s=students.find(x=>x.id===id);if(!s)return;cons
 function payMonthly(id){const s=students.find(x=>x.id===id);if(!s)return;const months=dueMonths(s);if(months<=0)return alert("لا توجد أجرة شهرية مستحقة حالياً");const raw=prompt("أجرة الشهر: "+money(s.fee)+"\nأدخل المبلغ الذي دفعه الطالب (يمكن إدخال المبلغ كاملاً أو جزئياً):",String(s.fee));if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0||amount>s.fee)return alert("أدخل مبلغاً صحيحاً لا يتجاوز أجرة الشهر");const remainder=s.fee-amount;s.paid=Number(s.paid||0)+1;if(remainder>0)s.debtBalance=Number(s.debtBalance||0)+remainder;s.history.push({date:today(),amount,months:1,type:remainder>0?"monthly-partial":"monthly",debtCreated:remainder});save();alert(remainder>0?"تم تسجيل الدفعة الجزئية. مطلوب تسديد المتبقي: "+money(remainder):"تم تسجيل تسديد أجرة الشهر بالكامل.");}
 function payDebt(id){const s=students.find(x=>x.id===id);if(!s||s.debtBalance<=0)return alert("لا يوجد دين مستحق لهذا الطالب");const raw=prompt("الدين المتبقي: "+money(s.debtBalance)+"\nأدخل المبلغ الذي دفعه لتسديد الدين فقط:",String(s.debtBalance));if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0||amount>s.debtBalance)return alert("أدخل مبلغاً صحيحاً لا يتجاوز الدين المتبقي");s.debtBalance=Math.max(0,Number(s.debtBalance)-amount);s.history.push({date:today(),amount,type:"debt",months:0});save();alert(s.debtBalance>0?"تم تسجيل دفعة الدين. بقي: "+money(s.debtBalance):"تم تسديد الدين بالكامل.");}
 document.getElementById("search").addEventListener("input",()=>renderStudents(currentFilter));
-document.getElementById("studentForm").addEventListener("submit",function(e){e.preventDefault();const val=id=>document.getElementById(id).value.trim(),name=val("name"),grade=val("grade"),date=val("date"),fee=Number(val("fee"));if(!name||!grade||!date||fee<=0){alert("يرجى إكمال البيانات الإجبارية بصورة صحيحة");return;}students.push({id:Date.now().toString(),name,grade,date,fee,paid:0,history:[],debtBalance:0,phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark")});if(!grades.includes(grade))grades.push(grade);save();this.reset();alert("تمت إضافة الطالب بنجاح");});
+document.getElementById("homeSearch").addEventListener("input",function(){const q=this.value.trim().toLowerCase(),box=document.getElementById("homeSearchResults");if(!q){box.classList.add("hidden");box.innerHTML="";return;}const found=students.filter(s=>(s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q)).slice(0,8);box.innerHTML=found.length?found.map(s=>`<button class="home-result" onclick="openProfile('${s.id}')"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.grade)} · ${totalDueFor(s)>0?"عليه مستحقات":"لا توجد مستحقات"}</small></button>`).join(""):'<div class="empty">لا توجد نتائج مطابقة</div>';box.classList.remove("hidden");});
+document.getElementById("studentForm").addEventListener("submit",function(e){e.preventDefault();const val=id=>document.getElementById(id).value.trim(),name=val("name"),grade=val("grade"),date=val("date"),fee=Number(val("fee"));if(!name||!grade||!date||fee<=0){alert("يرجى إكمال البيانات الإجبارية بصورة صحيحة");return;}students.push({id:Date.now().toString(),name,grade,date,fee,paid:0,history:[],debtBalance:0,phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark")});if(!grades.includes(grade))grades.push(grade);save();this.reset();closeStudentModal();alert("تمت إضافة الطالب بنجاح");});
 function addGrade(){const g=prompt("اكتب اسم الصف الدراسي الجديد:");if(g===null)return;if(!g.trim())return alert("اكتب اسم الصف");if(grades.includes(g.trim()))return alert("هذا الصف موجود مسبقاً");grades.push(g.trim());save();alert("تمت إضافة الصف");}
 function editStudent(id){const s=students.find(x=>x.id===id);if(!s)return;const ask=(label,key)=>prompt(label,s[key]||"");const name=ask("اسم الطالب","name");if(name===null)return;const grade=ask("الصف الدراسي","grade");if(grade===null)return;const date=ask("تاريخ التسجيل (YYYY-MM-DD)","date");if(date===null)return;const fee=ask("الأجرة الشهرية بالدينار","fee");if(fee===null)return;if(!name.trim()||!grade.trim()||!date.trim()||Number(fee)<=0)return alert("يرجى إدخال البيانات الإجبارية بصورة صحيحة");s.name=name.trim();s.grade=grade.trim();s.date=date.trim();s.fee=Number(fee);s.phone=ask("رقم هاتف الطالب","phone")??s.phone;s.guardianPhone=ask("رقم هاتف ولي الأمر","guardianPhone")??s.guardianPhone;s.school=ask("اسم المدرسة","school")??s.school;s.address=ask("موقع السكن","address")??s.address;s.landmark=ask("أقرب نقطة دالة","landmark")??s.landmark;if(!grades.includes(s.grade))grades.push(s.grade);save();}
 function deleteStudent(id){if(!confirm("هل تريد حذف هذا الطالب وجميع بياناته؟"))return;students=students.filter(x=>x.id!==id);save();}
