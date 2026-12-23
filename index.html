@@ -195,28 +195,17 @@ button { cursor:pointer; border:0; }
   transform:rotateX(7deg) rotateY(-5deg);
   transition:transform .35s ease;
 }
-.hero-card:hover .emblem-3d-inner {
-  transform:rotateX(0deg) rotateY(0deg) scale(1.02);
-}
+.hero-card:hover .emblem-3d-inner { transform:rotateX(0deg) rotateY(0deg) scale(1.02); }
 .name-3d {
-  font-size:21px;
-  font-weight:900;
-  line-height:1.25;
+  font-size:21px; font-weight:900; line-height:1.25;
   background:linear-gradient(180deg, #1e3a8a 0%, #0a192f 58%, #9a7416 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   text-shadow:0 6px 14px rgba(10,25,47,.18);
   filter:drop-shadow(0 2px 1px rgba(255,255,255,.85));
 }
 .name-3d-sub {
-  margin-top:4px;
-  font-size:10px;
-  font-weight:800;
-  color:#856404;
-  letter-spacing:.3px;
-  background:rgba(212,175,55,.16);
-  padding:2px 8px;
-  border-radius:999px;
+  margin-top:4px; font-size:10px; font-weight:800; color:#856404;
+  letter-spacing:.3px; background:rgba(212,175,55,.16); padding:2px 8px; border-radius:999px;
 }
 .hero-title { margin:4px 0 6px; font-size:21px; font-weight:900; color:#fff; }
 .hero-badge {
@@ -229,6 +218,34 @@ button { cursor:pointer; border:0; }
   margin:0 auto; max-width:460px; font-size:12.5px; line-height:1.65;
   color:rgba(255,255,255,.82);
 }
+
+/* Billing System Icons on Home */
+.plan-icons-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px;
+}
+.plan-icon-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:13px 14px;
+  display:flex; align-items:center; gap:11px;
+  text-align:right; color:var(--ink);
+  box-shadow:var(--shadow);
+  transition:transform .18s ease, border-color .18s ease;
+}
+.plan-icon-card:hover { transform:translateY(-2px); border-color:var(--accent-2); }
+.plan-ico-box {
+  width:46px; height:46px; border-radius:14px; flex-shrink:0;
+  display:grid; place-items:center; font-size:22px;
+  background:linear-gradient(135deg,var(--hero-bg),var(--hero-bg-2));
+  color:var(--gold-2);
+}
+.plan-ico-box.lump {
+  background:linear-gradient(135deg,#065f46,#0f766e);
+  color:#d1fae5;
+}
+.plan-icon-card strong { display:block; font-size:14px; font-weight:900; }
+.plan-icon-card small { display:block; font-size:11px; color:var(--muted); margin-top:2px; }
 
 /* Search Bar */
 .search-card {
@@ -321,6 +338,8 @@ button { cursor:pointer; border:0; }
 .chip.ok { background:rgba(22,163,74,.12); color:#16a34a; border-color:rgba(22,163,74,.28); }
 .chip.excl { background:rgba(234,88,12,.14); color:#ea580c; border-color:rgba(234,88,12,.3); }
 .chip.del { background:rgba(100,116,139,.16); color:#475569; border-color:rgba(100,116,139,.35); }
+.chip.plan-monthly { background:rgba(29,78,216,.12); color:#1d4ed8; border-color:rgba(29,78,216,.28); }
+.chip.plan-lump { background:rgba(15,118,110,.13); color:#0f766e; border-color:rgba(15,118,110,.3); }
 .metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0; }
 .metric { background:var(--surface-2); border:1px solid var(--line); border-radius:11px; padding:8px 10px; }
 .metric small { display:block; font-size:10.5px; color:var(--muted); }
@@ -342,7 +361,19 @@ button { cursor:pointer; border:0; }
   border-radius:8px; padding:4px 8px; font-size:10.5px; font-weight:700; flex-shrink:0;
 }
 
-/* Archive Table (single line per student, global sequence) */
+/* Billing Plan Selector in Student Modal */
+.plan-selector {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:6px 0 10px;
+}
+.plan-option {
+  background:var(--surface-2); border:2px solid var(--line); border-radius:14px;
+  padding:10px; text-align:right; color:var(--ink); transition:border-color .15s ease;
+}
+.plan-option.active { border-color:var(--accent-2); background:var(--surface); }
+.plan-option b { display:block; font-size:13px; color:var(--accent); }
+.plan-option small { display:block; font-size:10.5px; color:var(--muted); margin-top:3px; line-height:1.45; }
+
+/* Archive Table */
 .archive-filters { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
 .filter-pill {
   padding:6px 11px; border-radius:999px; font-size:11.5px; font-weight:700;
@@ -350,16 +381,12 @@ button { cursor:pointer; border:0; }
 }
 .filter-pill.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
 .archive-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
-.archive-table {
-  width:100%; border-collapse:collapse; font-size:12px; min-width:600px;
-}
+.archive-table { width:100%; border-collapse:collapse; font-size:12px; min-width:650px; }
 .archive-table th {
   background:linear-gradient(135deg,var(--hero-bg),var(--hero-bg-2));
   color:#fff; padding:10px 8px; text-align:right; font-weight:800; white-space:nowrap;
 }
-.archive-table td {
-  padding:9px 8px; border-bottom:1px solid var(--line); white-space:nowrap; color:var(--ink);
-}
+.archive-table td { padding:9px 8px; border-bottom:1px solid var(--line); white-space:nowrap; color:var(--ink); }
 .archive-table tr:last-child td { border-bottom:0; }
 .archive-table tbody tr:nth-child(even) { background:var(--surface-2); }
 .archive-table tbody tr.is-excluded { background:rgba(234,88,12,.06); }
@@ -424,7 +451,7 @@ input:focus, select:focus { border-color:var(--accent-2); }
   display:flex; align-items:center; justify-content:center; padding:14px;
 }
 .modal-card {
-  width:min(100%,500px); max-height:88vh; overflow:auto;
+  width:min(100%,510px); max-height:88vh; overflow:auto;
   background:var(--surface); border:1px solid var(--line);
   border-radius:22px; padding:16px; box-shadow:var(--shadow-lg);
 }
@@ -450,13 +477,8 @@ input:focus, select:focus { border-color:var(--accent-2); }
 .opt-card.active { border-color:var(--accent-2); background:var(--surface); }
 .dot { width:18px; height:18px; border-radius:999px; flex-shrink:0; }
 
-.icon-picker-grid {
-  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:8px;
-}
-.icon-pick-btn {
-  height:48px; border-radius:12px; font-size:22px;
-  background:var(--surface-2); border:2px solid var(--line); color:var(--ink);
-}
+.icon-picker-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:8px; }
+.icon-pick-btn { height:48px; border-radius:12px; font-size:22px; background:var(--surface-2); border:2px solid var(--line); color:var(--ink); }
 .icon-pick-btn.active { border-color:var(--accent-2); background:var(--surface); }
 
 .profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
@@ -464,13 +486,11 @@ input:focus, select:focus { border-color:var(--accent-2); }
 .info-box small { display:block; font-size:10.5px; color:var(--muted); }
 .info-box b { display:block; font-size:12.5px; margin-top:2px; overflow-wrap:anywhere; }
 
-/* Toast Notification */
 .toast {
   position:fixed; bottom:78px; left:50%; transform:translateX(-50%);
   background:var(--hero-bg); color:#fff; border:1px solid var(--hero-line);
   padding:10px 18px; border-radius:14px; font-size:12.5px; font-weight:700;
   box-shadow:var(--shadow-lg); z-index:90; max-width:90vw; text-align:center;
-  transition:opacity .25s ease;
 }
 
 @media (min-width:640px) {
@@ -513,8 +533,26 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
       </div>
       <div class="hero-badge">✦ منصة متابعة الطلاب والأقساط</div>
       <h2 class="hero-title">أهلاً بك في دوراتي</h2>
-      <p class="hero-desc">إدارة منظمة للصفوف الدراسية، التسديدات الشهرية والمتعددة والجزئية، الديون، الأرشيف الشامل، والاستبعاد مع تأكيد وتحذير قبل أي إجراء.</p>
+      <p class="hero-desc">إدارة منظمة للصفوف الدراسية بنظامي التسديد الشهري والمقطوعة، الأرشيف الشامل، والاستبعاد مع تأكيد وتحذير قبل أي إجراء.</p>
     </section>
+
+    <!-- Two Billing System Icons on Home -->
+    <div class="plan-icons-grid" aria-label="أنظمة التسديد">
+      <button class="plan-icon-card" onclick="openPlanList('monthly')">
+        <div class="plan-ico-box">🗓️</div>
+        <div>
+          <strong>نظام شهري</strong>
+          <small id="monthlyPlanCount">0 طالب • تسديد شهري</small>
+        </div>
+      </button>
+      <button class="plan-icon-card" onclick="openPlanList('lump')">
+        <div class="plan-ico-box lump">💎</div>
+        <div>
+          <strong>مقطوعة</strong>
+          <small id="lumpPlanCount">0 طالب • مبلغ الدورة كامل</small>
+        </div>
+      </button>
+    </div>
 
     <div class="search-card">
       <span>⌕</span>
@@ -554,7 +592,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
       <button class="btn light small" onclick="printCurrent()">🖨️ طباعة</button>
     </div>
     <div class="surface-card">
-      <input id="archiveSearch" placeholder="🔎 ابحث في الأرشيف بالاسم أو الصف أو الحالة...">
+      <input id="archiveSearch" placeholder="🔎 ابحث في الأرشيف بالاسم أو الصف أو النظام أو الحالة...">
       <div class="archive-filters" id="archiveFilters">
         <button class="filter-pill active" data-status="all" onclick="setArchiveFilter('all')">الكل</button>
         <button class="filter-pill" data-status="active" onclick="setArchiveFilter('active')">المستمرون</button>
@@ -569,6 +607,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
               <th style="text-align:center">ت</th>
               <th>اسم الطالب</th>
               <th>الصف</th>
+              <th>النظام</th>
               <th>تاريخ التسجيل</th>
               <th>تاريخ الاستبعاد / الحذف</th>
               <th>الحالة</th>
@@ -611,7 +650,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
       <h2>ملخص الدورات</h2>
       <div class="stats-grid">
         <div class="stat-box"><span>الطلاب الحاليون</span><strong id="count">0</strong></div>
-        <div class="stat-box"><span>الإيراد الشهري (المستمرون)</span><strong id="monthlyIncome">0 د.ع</strong></div>
+        <div class="stat-box"><span>الإيراد الشهري (الشهريون)</span><strong id="monthlyIncome">0 د.ع</strong></div>
         <div class="stat-box red"><span>المبالغ المستحقة</span><strong id="totalDue">0 د.ع</strong></div>
         <div class="stat-box"><span>إجمالي التسديدات</span><strong id="paidTotal">0 د.ع</strong></div>
       </div>
@@ -649,10 +688,36 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
     </div>
     <form id="studentForm">
       <input type="hidden" id="editStudentId">
+      <input type="hidden" id="billingPlan" value="monthly">
+
+      <label>شروط التسجيل — اختر نظام الدفع (إجباري)</label>
+      <div class="plan-selector">
+        <button type="button" class="plan-option active" id="planOptMonthly" onclick="selectBillingPlan('monthly')">
+          <b>🗓️ نظام شهري</b>
+          <small>تسديد أجرة شهرية منتظمة مع احتساب الأشهر المستحقة.</small>
+        </button>
+        <button type="button" class="plan-option" id="planOptLump" onclick="selectBillingPlan('lump')">
+          <b>💎 مقطوعة</b>
+          <small>دفع مبلغ الدورة كامل دون مطالبة بتسديد كل شهر.</small>
+        </button>
+      </div>
+
       <label>اسم الطالب (إجباري)</label><input id="name" required placeholder="اكتب اسم الطالب">
       <label>الصف الدراسي (إجباري)</label><input id="grade" list="gradeOptions" required placeholder="مثلاً: الثالث المتوسط"><datalist id="gradeOptions"></datalist>
       <label>تاريخ التسجيل (إجباري)</label><input id="date" type="date" required>
-      <label>الأجرة الشهرية بالدينار (إجباري)</label><input id="fee" type="number" min="1" step="1" required placeholder="مثلاً: 50000">
+
+      <div id="monthlyFeeWrap">
+        <label>الأجرة الشهرية بالدينار (إجباري)</label>
+        <input id="fee" type="number" min="1" step="1" required placeholder="مثلاً: 50000">
+      </div>
+
+      <div id="lumpFeeWrap" class="hidden">
+        <label>مبلغ المقطوعة الكلي للدورة بالدينار (إجباري)</label>
+        <input id="lumpTotal" type="number" min="1" step="1" placeholder="مثلاً: 250000">
+        <label>المبلغ المدفوع عند التسجيل (اختياري)</label>
+        <input id="lumpInitialPaid" type="number" min="0" step="1" value="0" placeholder="0">
+      </div>
+
       <label>رقم هاتف الطالب</label><input id="phone" type="tel" placeholder="رقم الهاتف">
       <label>رقم هاتف ولي الأمر</label><input id="guardianPhone" type="tel" placeholder="رقم هاتف ولي الأمر">
       <label>اسم المدرسة</label><input id="school" placeholder="اسم المدرسة">
@@ -775,7 +840,6 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>el.classList.add("hidden"),2800);
 }
-
 function generateId(){
   if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
   return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
@@ -857,13 +921,16 @@ function normalizePayment(p){
     debtCreated:Math.max(0,Number(p.debtCreated)||0)
   };
 }
-
 function normalizeStudent(s){
+  const plan=s.billingPlan==="lump"?"lump":"monthly";
   return {
     ...s,
     id:s.id||generateId(),
+    billingPlan:plan,
     paid:Number(s.paid)||0,
     fee:Number(s.fee)||0,
+    lumpTotal:Math.max(0,Number(s.lumpTotal)||0),
+    lumpPaid:Math.max(0,Number(s.lumpPaid)||0),
     history:Array.isArray(s.history)?s.history.map(normalizePayment):[],
     debtBalance:Math.max(0,Number(s.debtBalance)||0),
     phone:s.phone||"",
@@ -906,8 +973,19 @@ function completedMonths(start,end=new Date()){
 function money(n){return Number(n||0).toLocaleString("en-US")+" د.ع";}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function effectiveEndDate(s){if(s.excluded&&s.excludedDate){const d=new Date(s.excludedDate+"T12:00:00");if(!isNaN(d))return d;}return new Date();}
-function dueMonths(s){return Math.max(0,completedMonths(s.date,effectiveEndDate(s))-Number(s.paid||0));}
-function totalDueFor(s){return dueMonths(s)*Number(s.fee||0)+Number(s.debtBalance||0);}
+function isLump(s){return s.billingPlan==="lump";}
+function dueMonths(s){
+  if(isLump(s))return 0;
+  return Math.max(0,completedMonths(s.date,effectiveEndDate(s))-Number(s.paid||0));
+}
+function lumpRemaining(s){
+  if(!isLump(s))return 0;
+  return Math.max(0,Number(s.lumpTotal||0)-Number(s.lumpPaid||0));
+}
+function totalDueFor(s){
+  if(isLump(s))return lumpRemaining(s);
+  return dueMonths(s)*Number(s.fee||0)+Number(s.debtBalance||0);
+}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 function syncGrades(){
@@ -916,13 +994,24 @@ function syncGrades(){
   document.getElementById("gradeOptions").innerHTML=grades.map(g=>`<option value="${escapeHTML(g)}"></option>`).join("");
 }
 function iconFor(g,i){return gradeIcons[g]||DEFAULT_ICONS[i%DEFAULT_ICONS.length];}
+
 function renderHome(){
   syncGrades();
-  const active=students.filter(s=>!s.excluded);
+  const activeMonthly=students.filter(s=>!s.excluded&&!isLump(s));
+  const monthlyCount=students.filter(s=>!isLump(s)).length;
+  const lumpCount=students.filter(s=>isLump(s)).length;
+
+  document.getElementById("monthlyPlanCount").textContent=`${monthlyCount} طالب • تسديد شهري`;
+  document.getElementById("lumpPlanCount").textContent=`${lumpCount} طالب • مبلغ الدورة كامل`;
+
   document.getElementById("count").textContent=students.length;
-  document.getElementById("monthlyIncome").textContent=money(active.reduce((a,s)=>a+Number(s.fee||0),0));
+  document.getElementById("monthlyIncome").textContent=money(activeMonthly.reduce((a,s)=>a+Number(s.fee||0),0));
   document.getElementById("totalDue").textContent=money(students.reduce((a,s)=>a+totalDueFor(s),0));
-  document.getElementById("paidTotal").textContent=money(students.reduce((a,s)=>a+s.history.reduce((x,p)=>x+Number(p.amount||0),0),0));
+  document.getElementById("paidTotal").textContent=money(students.reduce((a,s)=>{
+    const histSum=s.history.reduce((x,p)=>x+Number(p.amount||0),0);
+    return a+histSum+(isLump(s)&&s.history.length===0?Number(s.lumpPaid||0):0);
+  },0));
+
   const grid=document.getElementById("gradeGrid");
   if(!grades.length){
     grid.innerHTML='<div class="empty" style="width:100%">أضف صفاً دراسياً أو أضف أول طالب ليظهر الصف هنا</div>';
@@ -959,7 +1048,6 @@ function deleteGrade(g){
   });
 }
 
-/* Custom Icon Picker Modal (replaces prompt) */
 let iconTargetGrade=null;
 function changeGradeIcon(g){
   iconTargetGrade=g;
@@ -973,9 +1061,7 @@ function changeGradeIcon(g){
 function selectGradeIcon(ico){
   if(!iconTargetGrade)return;
   gradeIcons[iconTargetGrade]=ico;
-  closeIconModal();
-  save();
-  showToast("تم تحديث الأيقونة.");
+  closeIconModal();save();showToast("تم تحديث الأيقونة.");
 }
 function closeIconModal(){iconTargetGrade=null;document.getElementById("iconModal").classList.add("hidden");}
 
@@ -986,6 +1072,18 @@ function showView(w){
 }
 function goHome(){showView("homeView");renderHome();document.getElementById("homeSearch").value="";document.getElementById("homeSearchResults").classList.add("hidden");}
 function showSettings(){showView("settingsView");renderHome();}
+
+/* Billing Plan Selector */
+function selectBillingPlan(plan){
+  const isLumpPlan=plan==="lump";
+  document.getElementById("billingPlan").value=isLumpPlan?"lump":"monthly";
+  document.getElementById("planOptMonthly").classList.toggle("active",!isLumpPlan);
+  document.getElementById("planOptLump").classList.toggle("active",isLumpPlan);
+  document.getElementById("monthlyFeeWrap").classList.toggle("hidden",isLumpPlan);
+  document.getElementById("lumpFeeWrap").classList.toggle("hidden",!isLumpPlan);
+  document.getElementById("fee").required=!isLumpPlan;
+  document.getElementById("lumpTotal").required=isLumpPlan;
+}
 
 /* Archive View */
 function openArchive(){
@@ -1016,12 +1114,12 @@ function renderArchive(){
       _endDate:s.deletedDate||s.excludedDate||"—"
     }))
   ];
-  // Sort by registration date then name for clean global sequence
   combined.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.name||"").localeCompare(String(b.name||""),"ar"));
 
   const filtered=combined.filter(item=>{
+    const planLabel=isLump(item)?"مقطوعة":"شهري";
     const matchStatus=archiveStatusFilter==="all"||item._status===archiveStatusFilter;
-    const matchQuery=!q||(item.name||"").toLowerCase().includes(q)||(item.grade||"").toLowerCase().includes(q)||item._statusLabel.includes(q);
+    const matchQuery=!q||(item.name||"").toLowerCase().includes(q)||(item.grade||"").toLowerCase().includes(q)||item._statusLabel.includes(q)||planLabel.includes(q);
     return matchStatus&&matchQuery;
   });
 
@@ -1032,16 +1130,18 @@ function renderArchive(){
 
   const body=document.getElementById("archiveBody");
   if(!filtered.length){
-    body.innerHTML='<tr><td colspan="6" class="empty">لا توجد سجلات مطابقة في الأرشيف</td></tr>';
+    body.innerHTML='<tr><td colspan="7" class="empty">لا توجد سجلات مطابقة في الأرشيف</td></tr>';
     return;
   }
   body.innerHTML=filtered.map((s,idx)=>{
     const rowCls=s._status==="excluded"?"is-excluded":s._status==="deleted"?"is-deleted":"";
     const chipCls=s._status==="active"?"ok":s._status==="excluded"?"excl":"del";
+    const planLabel=isLump(s)?"💎 مقطوعة":"🗓️ شهري";
     return `<tr class="${rowCls}">
       <td class="seq-cell">${idx+1}</td>
       <td><b>${escapeHTML(s.name)}</b></td>
       <td>${escapeHTML(s.grade)}</td>
+      <td>${planLabel}</td>
       <td>${escapeHTML(s.date||"—")}</td>
       <td>${escapeHTML(s._endDate)}</td>
       <td><span class="chip ${chipCls}">${s._statusLabel}</span></td>
@@ -1056,19 +1156,32 @@ function openStudentModal(editId=null){
     document.getElementById("studentModalTitle").textContent="تعديل بيانات الطالب";
     document.getElementById("studentSubmitBtn").textContent="حفظ التعديلات";
     document.getElementById("editStudentId").value=s.id;
+    selectBillingPlan(s.billingPlan||"monthly");
     ["name","grade","date","fee","phone","guardianPhone","school","address","landmark"].forEach(k=>document.getElementById(k).value=s[k]??"");
+    document.getElementById("lumpTotal").value=s.lumpTotal||"";
+    document.getElementById("lumpInitialPaid").value=s.lumpPaid||0;
   }else{
     document.getElementById("studentModalTitle").textContent="إضافة طالب جديد";
     document.getElementById("studentSubmitBtn").textContent="حفظ الطالب";
     document.getElementById("date").value=today();
+    selectBillingPlan("monthly");
   }
   document.getElementById("studentModal").classList.remove("hidden");
   setTimeout(()=>document.getElementById("name").focus(),100);
 }
 function closeStudentModal(){document.getElementById("studentModal").classList.add("hidden");}
 function printCurrent(){document.body.classList.add("printing");window.print();setTimeout(()=>document.body.classList.remove("printing"),700);}
+
 function openGrade(g){currentFilter={type:"grade",grade:g};document.getElementById("listTitle").textContent=g;document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
+function openPlanList(plan){
+  currentFilter={type:"plan",plan};
+  document.getElementById("listTitle").textContent=plan==="lump"?"💎 طلاب نظام المقطوعة":"🗓️ طلاب النظام الشهري";
+  document.getElementById("search").value="";
+  showView("listView");
+  renderStudents(currentFilter);
+}
 function nextDueDate(s){
+  if(isLump(s))return new Date(8640000000000000);
   const start=new Date(s.date+"T12:00:00");
   if(isNaN(start))return new Date(8640000000000000);
   const nextMonthIndex=Number(s.paid||0)+1;
@@ -1113,7 +1226,11 @@ function toggleExclude(id){
 function showAlerts(){
   showView("alertsView");
   const arr=students.filter(s=>totalDueFor(s)>0);
-  document.getElementById("allAlerts").innerHTML=arr.length?arr.map(s=>`<div class="student-card overdue"><div class="student-top"><b>${escapeHTML(s.name)}</b><span class="chip due">${money(totalDueFor(s))}</span></div><div class="actions" style="margin-top:8px"><button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}</div></div>`).join(""):'<div class="empty">لا توجد تنبيهات مالية حالياً</div>';
+  document.getElementById("allAlerts").innerHTML=arr.length?arr.map(s=>`<div class="student-card overdue"><div class="student-top"><b>${escapeHTML(s.name)}</b><span class="chip due">${money(totalDueFor(s))}</span></div><div class="actions" style="margin-top:8px">${
+    isLump(s)
+      ?`<button class="btn green small" onclick="payLump('${s.id}')">تسديد مقطوعة</button>`
+      :`<button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}`
+  }</div></div>`).join(""):'<div class="empty">لا توجد تنبيهات مالية حالياً</div>';
 }
 
 function renderHistoryHTML(s){
@@ -1124,7 +1241,7 @@ function renderHistoryHTML(s){
   return `<div class="history-box">
     <h4>📋 سجل الدفعات (${s.history.length} • ${money(historyTotal)})</h4>
     ${s.history.slice().reverse().map(p=>{
-      const label=p.type==="debt"?"تسديد دين":p.type==="monthly-partial"?`تسديد جزئي (${p.months||1} شهر)`:`تسديد (${p.months||1} شهر)`;
+      const label=p.type==="lump"?"تسديد مقطوعة":p.type==="debt"?"تسديد دين":p.type==="monthly-partial"?`تسديد جزئي (${p.months||1} شهر)`:`تسديد (${p.months||1} شهر)`;
       return `<div class="pay-row">
         <div class="pay-row-info"><b>${escapeHTML(label)}</b><span>${escapeHTML(p.date)} • ${money(p.amount)}${p.debtCreated?` • دين مُرحّل: ${money(p.debtCreated)}`:""}</span></div>
         <button class="pay-undo" onclick="undoPayment('${s.id}','${p.id}')">تراجع</button>
@@ -1134,7 +1251,15 @@ function renderHistoryHTML(s){
 }
 
 function renderStudents(filter){
-  const q=document.getElementById("search").value.trim().toLowerCase(),arr=students.filter(s=>(filter.type==="all"||s.grade===filter.grade)&&((s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q)));
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const arr=students.filter(s=>{
+    const matchFilter=
+      filter.type==="all"||
+      (filter.type==="grade"&&s.grade===filter.grade)||
+      (filter.type==="plan"&&(filter.plan==="lump"?isLump(s):!isLump(s)));
+    const matchQuery=(s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q);
+    return matchFilter&&matchQuery;
+  });
   if(filter.type==="all"){
     arr.sort((a,b)=>{
       if(a.excluded!==b.excluded)return a.excluded?1:-1;
@@ -1144,25 +1269,35 @@ function renderStudents(filter){
   const list=document.getElementById("students");
   if(!arr.length){list.innerHTML='<div class="empty">لا يوجد طلاب في هذا العرض</div>';return;}
   list.innerHTML=arr.map(s=>{
+    const lumpMode=isLump(s);
     const due=dueMonths(s),total=totalDueFor(s);
+    const planChip=lumpMode?'<span class="chip plan-lump">💎 مقطوعة</span>':'<span class="chip plan-monthly">🗓️ شهري</span>';
     return `<article class="student-card ${s.excluded?"excluded":""} ${total>0?"overdue":""}">
       <div class="student-top">
         <button class="student-name" onclick="openProfile('${s.id}')">👤 ${escapeHTML(s.name)}</button>
         <div class="chips">
+          ${planChip}
           <span class="chip">📅 ${escapeHTML(s.date)}</span>
-          <span class="chip ${total>0?"due":"ok"}">${total>0?"مستحق: "+money(total):"خالص"}</span>
+          <span class="chip ${total>0?"due":"ok"}">${total>0?"متبقي: "+money(total):"خالص"}</span>
           ${s.excluded?`<span class="chip excl">مستبعد ${escapeHTML(s.excludedDate)}</span>`:""}
         </div>
       </div>
       <div class="metrics">
         <div class="metric"><small>الصف</small><b>${escapeHTML(s.grade)}</b></div>
-        <div class="metric"><small>الأجرة الشهرية</small><b>${money(s.fee)}</b></div>
-        <div class="metric"><small>الأشهر المستحقة</small><b>${due}</b></div>
-        <div class="metric"><small>الدين المتبقي</small><b>${money(s.debtBalance)}</b></div>
+        ${lumpMode
+          ?`<div class="metric"><small>مبلغ المقطوعة</small><b>${money(s.lumpTotal)}</b></div>
+            <div class="metric"><small>المدفوع</small><b>${money(s.lumpPaid)}</b></div>
+            <div class="metric"><small>المتبقي</small><b>${money(lumpRemaining(s))}</b></div>`
+          :`<div class="metric"><small>الأجرة الشهرية</small><b>${money(s.fee)}</b></div>
+            <div class="metric"><small>الأشهر المستحقة</small><b>${due}</b></div>
+            <div class="metric"><small>الدين المتبقي</small><b>${money(s.debtBalance)}</b></div>`
+        }
       </div>
       <div class="actions">
-        <button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>
-        ${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}
+        ${lumpMode
+          ?(lumpRemaining(s)>0?`<button class="btn green small" onclick="payLump('${s.id}')">تسديد مقطوعة</button>`:"")
+          :`<button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}`
+        }
         <button class="btn orange small" onclick="toggleExclude('${s.id}')">${s.excluded?"إلغاء الاستبعاد":"استبعاد"}</button>
         <button class="btn light small" onclick="openStudentModal('${s.id}')">تعديل</button>
         <button class="btn red small" onclick="deleteStudent('${s.id}')">حذف</button>
@@ -1176,18 +1311,22 @@ function openProfile(id){currentStudentId=id;renderProfile(id);showView("profile
 function infoBox(l,v){return `<div class="info-box"><small>${l}</small><b>${escapeHTML(v||"غير مضاف")}</b></div>`;}
 function renderProfile(id){
   const s=students.find(x=>x.id===id);if(!s)return;
-  const due=dueMonths(s),total=totalDueFor(s);
+  const lumpMode=isLump(s),due=dueMonths(s),total=totalDueFor(s);
   document.getElementById("profileContent").innerHTML=`<div class="surface-card">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
       <h2 style="margin:0">${escapeHTML(s.name)}</h2>
-      <span class="chip ${total>0?"due":"ok"}">${total>0?"مستحق: "+money(total):"خالص"}</span>
+      <div class="chips">
+        <span class="chip ${lumpMode?"plan-lump":"plan-monthly"}">${lumpMode?"💎 مقطوعة":"🗓️ نظام شهري"}</span>
+        <span class="chip ${total>0?"due":"ok"}">${total>0?"متبقي: "+money(total):"خالص"}</span>
+      </div>
     </div>
     <div class="profile-grid">
       ${infoBox("الصف",s.grade)}
       ${infoBox("تاريخ التسجيل",s.date)}
-      ${infoBox("الأجرة الشهرية",money(s.fee))}
-      ${infoBox("الأشهر المستحقة",due)}
-      ${infoBox("الدين المتبقي",money(s.debtBalance))}
+      ${lumpMode
+        ?`${infoBox("مبلغ المقطوعة",money(s.lumpTotal))}${infoBox("المدفوع",money(s.lumpPaid))}${infoBox("المتبقي",money(lumpRemaining(s)))}`
+        :`${infoBox("الأجرة الشهرية",money(s.fee))}${infoBox("الأشهر المستحقة",due)}${infoBox("الدين المتبقي",money(s.debtBalance))}`
+      }
       ${infoBox("هاتف الطالب",s.phone)}
       ${infoBox("هاتف ولي الأمر",s.guardianPhone)}
       ${infoBox("المدرسة",s.school)}
@@ -1195,8 +1334,10 @@ function renderProfile(id){
       ${infoBox("أقرب نقطة دالة",s.landmark)}
     </div>
     <div class="actions" style="margin-top:12px">
-      <button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>
-      ${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}
+      ${lumpMode
+        ?(lumpRemaining(s)>0?`<button class="btn green small" onclick="payLump('${s.id}')">تسديد مقطوعة</button>`:"")
+        :`<button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}`
+      }
       <button class="btn orange small" onclick="toggleExclude('${s.id}')">${s.excluded?"إلغاء الاستبعاد":"استبعاد"}</button>
       <button class="btn light small" onclick="openStudentModal('${s.id}')">تعديل</button>
       <button class="btn red small" onclick="deleteStudent('${s.id}')">حذف</button>
@@ -1216,16 +1357,14 @@ function updatePayCalcHint(){
   document.getElementById("payCalcHint").textContent=`المبلغ الكلي لـ ${m} شهر: ${money(expected)}`+(rem>0?` • سيُرحّل كدين: ${money(rem)}`:"");
 }
 function payMonthly(id){
-  const s=students.find(x=>x.id===id);if(!s)return;
+  const s=students.find(x=>x.id===id);if(!s||isLump(s))return;
   const due=dueMonths(s);
   if(due<=0)return showToast("لا توجد أجرة شهرية مستحقة حالياً.");
   activePayStudentId=id;
   document.getElementById("payModalInfo").textContent=`الطالب: ${s.name} • المستحق: ${due} شهر • الأجرة الشهرية: ${money(s.fee)}`;
   const mInp=document.getElementById("payMonthsInput");
   const aInp=document.getElementById("payAmountInput");
-  mInp.max=String(due);
-  mInp.value="1";
-  aInp.value=String(s.fee);
+  mInp.max=String(due); mInp.value="1"; aInp.value=String(s.fee);
   updatePayCalcHint();
   document.getElementById("payModal").classList.remove("hidden");
 }
@@ -1234,8 +1373,7 @@ document.getElementById("payMonthsInput").addEventListener("input",function(){
   const s=students.find(x=>x.id===activePayStudentId);if(!s)return;
   const due=dueMonths(s);
   let m=parseInt(this.value,10)||1;
-  if(m>due)m=due;
-  if(m<1)m=1;
+  if(m>due)m=due; if(m<1)m=1;
   document.getElementById("payAmountInput").value=String(m*s.fee);
   updatePayCalcHint();
 });
@@ -1252,29 +1390,46 @@ document.getElementById("payConfirmBtn").addEventListener("click",()=>{
   s.paid+=months;
   if(rem>0)s.debtBalance+=rem;
   s.history.push({id:generateId(),date:today(),amount,months,type:rem>0?"monthly-partial":"monthly",debtCreated:rem});
-  closePayModal();
-  save();
-  showToast(`تم تسديد ${months} شهر بنجاح.`);
+  closePayModal(); save(); showToast(`تم تسديد ${months} شهر بنجاح.`);
 });
 
-/* Undo / Delete Payment */
+function payLump(id){
+  const s=students.find(x=>x.id===id);if(!s||!isLump(s))return;
+  const rem=lumpRemaining(s);
+  if(rem<=0)return showToast("تم تسديد مبلغ المقطوعة بالكامل.");
+  openConfirmModal({
+    title:"💎 تأكيد تسديد مقطوعة",
+    message:`الطالب: ${s.name} • مبلغ المقطوعة الكلي: ${money(s.lumpTotal)} • المتبقي: ${money(rem)}.`,
+    btnText:"تأكيد التسديد",btnClass:"green",
+    inputLabel:"المبلغ المدفوع (دينار):",inputType:"number",inputValue:String(rem),
+    onConfirm:(raw)=>{
+      const amount=Number(raw);
+      if(!Number.isFinite(amount)||amount<=0||amount>rem)return showToast("مبلغ غير صحيح.");
+      s.lumpPaid+=amount;
+      s.history.push({id:generateId(),date:today(),amount,months:0,type:"lump",debtCreated:0});
+      save(); showToast("تم تسجيل دفعة المقطوعة.");
+    }
+  });
+}
+
 function undoPayment(studentId,paymentId){
   const s=students.find(x=>x.id===studentId);if(!s)return;
   const p=s.history.find(x=>x.id===paymentId);if(!p)return;
   openConfirmModal({
     title:"⚠️ تحذير: التراجع عن دفعة",
-    message:`سيتم حذف دفعة بقيمة ${money(p.amount)} بتاريخ ${p.date} للطالب "${s.name}" وإعادة تعديل الأشهر المدفوعة والدين تلقائياً.`,
+    message:`سيتم حذف دفعة بقيمة ${money(p.amount)} بتاريخ ${p.date} للطالب "${s.name}" وإعادة تعديل الحساب تلقائياً.`,
     danger:true,btnText:"تأكيد التراجع",btnClass:"red",
     onConfirm:()=>{
-      if(p.type==="debt"){
+      if(p.type==="lump"){
+        s.lumpPaid=Math.max(0,Number(s.lumpPaid||0)-(Number(p.amount)||0));
+      }else if(p.type==="debt"){
         s.debtBalance+=Number(p.amount)||0;
       }else{
         s.paid=Math.max(0,Number(s.paid||0)-(Number(p.months)||1));
         if(p.debtCreated)s.debtBalance=Math.max(0,Number(s.debtBalance||0)-Number(p.debtCreated));
       }
       s.history=s.history.filter(x=>x.id!==paymentId);
-      save();
-      showToast("تم التراجع عن الدفعة.");
+      save(); showToast("تم التراجع عن الدفعة.");
     }
   });
 }
@@ -1291,8 +1446,7 @@ function payDebt(id){
       if(!Number.isFinite(amount)||amount<=0||amount>s.debtBalance)return showToast("مبلغ غير صحيح.");
       s.debtBalance=Math.max(0,s.debtBalance-amount);
       s.history.push({id:generateId(),date:today(),amount,type:"debt",months:0,debtCreated:0});
-      save();
-      showToast("تم تسديد الدين.");
+      save(); showToast("تم تسديد الدين.");
     }
   });
 }
@@ -1306,8 +1460,7 @@ function deleteStudent(id){
     onConfirm:()=>{
       deletedStudents.push({...s,deletedDate:today()});
       students=students.filter(x=>x.id!==id);
-      save();
-      showToast("تم حذف الطالب وحفظه في الأرشيف.");
+      save(); showToast("تم حذف الطالب وحفظه في الأرشيف.");
       if(!document.getElementById("profileView").classList.contains("hidden"))goHome();
     }
   });
@@ -1319,24 +1472,56 @@ document.getElementById("homeSearch").addEventListener("input",function(){
   const q=this.value.trim().toLowerCase(),box=document.getElementById("homeSearchResults");
   if(!q){box.classList.add("hidden");return;}
   const found=students.filter(s=>(s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q)).slice(0,8);
-  box.innerHTML=found.length?found.map(s=>`<button class="search-item" onclick="openProfile('${s.id}')"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.grade)} • ${money(totalDueFor(s))}</small></button>`).join(""):`<div class="empty">لا توجد نتائج</div>`;
+  box.innerHTML=found.length?found.map(s=>`<button class="search-item" onclick="openProfile('${s.id}')"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.grade)} • ${isLump(s)?"مقطوعة":"شهري"} • ${money(totalDueFor(s))}</small></button>`).join(""):`<div class="empty">لا توجد نتائج</div>`;
   box.classList.remove("hidden");
 });
+
 document.getElementById("studentForm").addEventListener("submit",function(e){
   e.preventDefault();
-  const val=id=>document.getElementById(id).value.trim(),editId=val("editStudentId"),name=val("name"),grade=val("grade"),date=val("date"),fee=Number(val("fee"));
-  if(!name||!grade||!date||fee<=0)return showToast("أكمل البيانات الإجبارية");
+  const val=id=>document.getElementById(id).value.trim();
+  const editId=val("editStudentId");
+  const billingPlan=val("billingPlan")==="lump"?"lump":"monthly";
+  const name=val("name"),grade=val("grade"),date=val("date");
+  const fee=billingPlan==="monthly"?Number(val("fee")):0;
+  const lumpTotal=billingPlan==="lump"?Number(val("lumpTotal")):0;
+  const lumpInitialPaid=billingPlan==="lump"?Math.max(0,Number(val("lumpInitialPaid"))||0):0;
+
+  if(!name||!grade||!date)return showToast("أكمل البيانات الإجبارية");
+  if(billingPlan==="monthly"&&fee<=0)return showToast("أدخل الأجرة الشهرية");
+  if(billingPlan==="lump"&&(lumpTotal<=0||lumpInitialPaid>lumpTotal))return showToast("تحقق من مبلغ المقطوعة والمدفوع");
+
   if(editId){
     const s=students.find(x=>x.id===editId);if(!s)return;
-    Object.assign(s,{name,grade,date,fee,phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark")});
+    const prevPlan=s.billingPlan||"monthly";
+    Object.assign(s,{
+      billingPlan,name,grade,date,
+      fee:billingPlan==="monthly"?fee:0,
+      lumpTotal:billingPlan==="lump"?lumpTotal:0,
+      lumpPaid:billingPlan==="lump"?(prevPlan==="lump"?s.lumpPaid:lumpInitialPaid):0,
+      phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark")
+    });
     showToast("تم تعديل بيانات الطالب.");
   }else{
-    students.push({id:generateId(),name,grade,date,fee,paid:0,history:[],debtBalance:0,phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark"),excluded:false,excludedDate:"",deletedDate:""});
+    const history=[];
+    if(billingPlan==="lump"&&lumpInitialPaid>0){
+      history.push({id:generateId(),date:today(),amount:lumpInitialPaid,months:0,type:"lump",debtCreated:0});
+    }
+    students.push({
+      id:generateId(),billingPlan,name,grade,date,
+      fee:billingPlan==="monthly"?fee:0,
+      paid:0,
+      lumpTotal:billingPlan==="lump"?lumpTotal:0,
+      lumpPaid:billingPlan==="lump"?lumpInitialPaid:0,
+      history,debtBalance:0,
+      phone:val("phone"),guardianPhone:val("guardianPhone"),school:val("school"),address:val("address"),landmark:val("landmark"),
+      excluded:false,excludedDate:"",deletedDate:""
+    });
     showToast("تمت إضافة الطالب بنجاح.");
   }
   if(!grades.includes(grade))grades.push(grade);
   save();closeStudentModal();
 });
+
 function addGrade(){
   openConfirmModal({
     title:"➕ إضافة صف دراسي جديد",
@@ -1351,8 +1536,9 @@ function addGrade(){
     }
   });
 }
+
 document.getElementById("backupBtn").addEventListener("click",()=>{
-  const backup={app:"Dawrati",version:9,exportedAt:new Date().toISOString(),theme:localStorage.getItem(THEME_KEY)||"navy-crest",layout:localStorage.getItem(LAYOUT_KEY)||"classic",students,deletedStudents,grades,gradeIcons};
+  const backup={app:"Dawrati",version:10,exportedAt:new Date().toISOString(),theme:localStorage.getItem(THEME_KEY)||"navy-crest",layout:localStorage.getItem(LAYOUT_KEY)||"classic",students,deletedStudents,grades,gradeIcons};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Dawrati-Backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   showToast("تم تنزيل النسخة الاحتياطية.");
