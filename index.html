@@ -523,7 +523,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
 
     <div class="section-row">
       <h2>الصفوف الدراسية</h2>
-      <span>اختر صفاً لعرض طلابه</span>
+      <button class="btn small" onclick="openAllStudents()">جميع الطلاب</button>
     </div>
     <div id="gradeGrid" class="grades-wrap"></div>
   </main>
@@ -853,6 +853,22 @@ function openStudentModal(editId=null){
 function closeStudentModal(){document.getElementById("studentModal").classList.add("hidden");}
 function printCurrent(){document.body.classList.add("printing");window.print();setTimeout(()=>document.body.classList.remove("printing"),700);}
 function openGrade(g){currentFilter={type:"grade",grade:g};document.getElementById("listTitle").textContent=g;document.getElementById("search").value="";showView("listView");renderStudents(currentFilter);}
+function nextDueDate(s){
+  const start=new Date(s.date+"T12:00:00");
+  if(isNaN(start))return new Date(8640000000000000);
+  const nextMonthIndex=Number(s.paid||0)+1;
+  const y=start.getFullYear()+Math.floor((start.getMonth()+nextMonthIndex)/12);
+  const m=(start.getMonth()+nextMonthIndex)%12;
+  const day=Math.min(start.getDate(),new Date(y,m+1,0).getDate());
+  return new Date(y,m,day,12);
+}
+function openAllStudents(){
+  currentFilter={type:"all",grade:""};
+  document.getElementById("listTitle").textContent="جميع الطلاب (الأقرب للتسديد)";
+  document.getElementById("search").value="";
+  showView("listView");
+  renderStudents(currentFilter);
+}
 function backToList(){showView("listView");renderStudents(currentFilter);}
 
 function toggleExclude(id){
@@ -887,6 +903,12 @@ function showAlerts(){
 
 function renderStudents(filter){
   const q=document.getElementById("search").value.trim().toLowerCase(),arr=students.filter(s=>(filter.type==="all"||s.grade===filter.grade)&&((s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q)));
+  if(filter.type==="all"){
+    arr.sort((a,b)=>{
+      if(a.excluded!==b.excluded)return a.excluded?1:-1;
+      return nextDueDate(a)-nextDueDate(b);
+    });
+  }
   const list=document.getElementById("students");
   if(!arr.length){list.innerHTML='<div class="empty">لا يوجد طلاب في هذا العرض</div>';return;}
   list.innerHTML=arr.map(s=>{
