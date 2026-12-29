@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -197,6 +196,52 @@
   --gold:#f9a8d4;
   --gold-2:#fce7f3;
 }
+
+/* 8 ثيمات مزدوجة الألوان إضافية */
+[data-theme="duo-sapphire-amber"] {
+  --bg:#eef3fa; --surface:#ffffff; --surface-2:#f6f8fc;
+  --hero-bg:#0c2d57; --hero-bg-2:#b45309; --hero-line:rgba(251,191,36,.28);
+  --accent:#0c2d57; --accent-2:#d97706; --gold:#fbbf24; --gold-2:#fef3c7; --line:#d5dfec;
+}
+[data-theme="duo-emerald-gold"] {
+  --bg:#edf6f3; --surface:#ffffff; --surface-2:#f4faf8;
+  --hero-bg:#064e3b; --hero-bg-2:#92400e; --hero-line:rgba(245,158,11,.28);
+  --accent:#064e3b; --accent-2:#ca8a04; --gold:#facc15; --gold-2:#fef9c3; --line:#cde3dc;
+}
+[data-theme="duo-crimson-navy"] {
+  --bg:#f6f2f5; --surface:#ffffff; --surface-2:#faf6f8;
+  --hero-bg:#162447; --hero-bg-2:#9f1239; --hero-line:rgba(251,113,133,.28);
+  --accent:#162447; --accent-2:#be123c; --gold:#fda4af; --gold-2:#ffe4e6; --line:#e3d7df;
+}
+[data-theme="duo-teal-coral"] {
+  --bg:#eef7f7; --surface:#ffffff; --surface-2:#f6fbfb;
+  --hero-bg:#0f4c5c; --hero-bg-2:#c2410c; --hero-line:rgba(253,186,116,.28);
+  --accent:#0f4c5c; --accent-2:#ea580c; --gold:#fdba74; --gold-2:#ffedd5; --line:#cfe3e5;
+}
+[data-theme="duo-plum-mint"] {
+  --bg:#f3eff7; --surface:#ffffff; --surface-2:#f8f5fb;
+  --hero-bg:#3b0764; --hero-bg-2:#0f766e; --hero-line:rgba(94,234,212,.28);
+  --accent:#3b0764; --accent-2:#0d9488; --gold:#5eead4; --gold-2:#ccfbf1; --line:#ddd4e8;
+}
+[data-theme="duo-obsidian-cyan"] {
+  --bg:#0b1218; --surface:#121d26; --surface-2:#182733;
+  --hero-bg:#070c12; --hero-bg-2:#0e7490; --hero-line:rgba(34,211,238,.28);
+  --ink:#f0f9ff; --muted:#94a3b8; --line:#233949;
+  --accent:#22d3ee; --accent-2:#38bdf8; --accent-text:#06202a; --gold:#67e8f9; --gold-2:#cffafe;
+}
+[data-theme="duo-espresso-rose"] {
+  --bg:#191114; --surface:#24181d; --surface-2:#2f2026;
+  --hero-bg:#140b0e; --hero-bg-2:#881337; --hero-line:rgba(251,113,133,.26);
+  --ink:#fff1f2; --muted:#c9a8b2; --line:#462c36;
+  --accent:#fb7185; --accent-2:#f43f5e; --accent-text:#1b0b10; --gold:#fda4af; --gold-2:#ffe4e6;
+}
+[data-theme="duo-indigo-lime"] {
+  --bg:#101322; --surface:#171c32; --surface-2:#1f2642;
+  --hero-bg:#0b0e1c; --hero-bg-2:#3f6212; --hero-line:rgba(190,242,100,.26);
+  --ink:#f7fee7; --muted:#a3b1cc; --line:#2b355c;
+  --accent:#a3e635; --accent-2:#818cf8; --accent-text:#111807; --gold:#bef264; --gold-2:#ecfccb;
+}
+
 
 * { box-sizing:border-box; }
 html, body { margin:0; padding:0; }
@@ -507,7 +552,22 @@ button { cursor:pointer; border:0; }
 [data-theme="dark-magenta"][data-layout="glass"] .grade-tile,
 [data-theme="dark-magenta"][data-layout="glass"] .student-card,
 [data-theme="dark-magenta"][data-layout="glass"] .plan-icon-card,
-[data-theme="dark-magenta"][data-layout="glass"] .search-card {
+[data-theme="dark-magenta"][data-layout="glass"] .search-card,
+[data-theme="duo-obsidian-cyan"][data-layout="glass"] .surface-card,
+[data-theme="duo-obsidian-cyan"][data-layout="glass"] .grade-tile,
+[data-theme="duo-obsidian-cyan"][data-layout="glass"] .student-card,
+[data-theme="duo-obsidian-cyan"][data-layout="glass"] .plan-icon-card,
+[data-theme="duo-obsidian-cyan"][data-layout="glass"] .search-card,
+[data-theme="duo-espresso-rose"][data-layout="glass"] .surface-card,
+[data-theme="duo-espresso-rose"][data-layout="glass"] .grade-tile,
+[data-theme="duo-espresso-rose"][data-layout="glass"] .student-card,
+[data-theme="duo-espresso-rose"][data-layout="glass"] .plan-icon-card,
+[data-theme="duo-espresso-rose"][data-layout="glass"] .search-card,
+[data-theme="duo-indigo-lime"][data-layout="glass"] .surface-card,
+[data-theme="duo-indigo-lime"][data-layout="glass"] .grade-tile,
+[data-theme="duo-indigo-lime"][data-layout="glass"] .student-card,
+[data-theme="duo-indigo-lime"][data-layout="glass"] .plan-icon-card,
+[data-theme="duo-indigo-lime"][data-layout="glass"] .search-card {
   background:rgba(255,255,255,.07);
   border-color:rgba(255,255,255,.16);
 }
@@ -640,7 +700,10 @@ input:focus, select:focus { border-color:var(--accent-2); }
 }
 [data-theme="midnight-gold"] .bottom-nav,
 [data-theme="carbon-dark"] .bottom-nav,
-[data-theme="dark-magenta"] .bottom-nav { background:rgba(18,27,44,.94); }
+[data-theme="dark-magenta"] .bottom-nav,
+[data-theme="duo-obsidian-cyan"] .bottom-nav,
+[data-theme="duo-espresso-rose"] .bottom-nav,
+[data-theme="duo-indigo-lime"] .bottom-nav { background:rgba(18,27,44,.94); }
 .bottom-nav button {
   flex:1; background:transparent; color:var(--muted);
   display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 0;
@@ -876,7 +939,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
     <div class="surface-card">
       <h2>الشكل والألوان</h2>
       <button class="btn full" onclick="openAppearanceModal('layout')">📐 تغيير شكل التطبيق (8 أشكال)</button>
-      <button class="btn light full" onclick="openAppearanceModal('theme')">🎨 تغيير ألوان التطبيق (12 لوناً)</button>
+      <button class="btn light full" onclick="openAppearanceModal('theme')">🎨 تغيير ألوان التطبيق (20 لوناً)</button>
     </div>
     <div class="surface-card">
       <h2>النسخ الاحتياطي والاستعادة</h2>
@@ -984,7 +1047,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
       <div id="layoutGrid" class="opt-grid"></div>
     </div>
     <div id="themeSection" class="hidden">
-      <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">اختر لوحة الألوان (12 لوناً احترافياً):</p>
+      <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">اختر لوحة الألوان (20 لوناً احترافياً ومزدوجاً):</p>
       <div id="themeGrid" class="opt-grid"></div>
     </div>
   </div>
@@ -1041,7 +1104,15 @@ const THEMES=[
   {id:"imperial-purple",name:"بنفسجي ملكي",color:"#461a6e"},
   {id:"olive-sage",name:"أخضر زيتوني",color:"#354a29"},
   {id:"arctic-sky",name:"سماوي جليدي",color:"#145da0"},
-  {id:"dark-magenta",name:"وردي أرجواني داكن",color:"#ec4899"}
+  {id:"dark-magenta",name:"وردي أرجواني داكن",color:"#ec4899"},
+  {id:"duo-sapphire-amber",name:"أزرق وكهرماني",color:"#0c2d57",color2:"#d97706"},
+  {id:"duo-emerald-gold",name:"زمردي وذهبي",color:"#064e3b",color2:"#ca8a04"},
+  {id:"duo-crimson-navy",name:"قرمزي وكحلي",color:"#162447",color2:"#be123c"},
+  {id:"duo-teal-coral",name:"تركوازي ومرجاني",color:"#0f4c5c",color2:"#ea580c"},
+  {id:"duo-plum-mint",name:"برقوقي ونعناعي",color:"#3b0764",color2:"#0d9488"},
+  {id:"duo-obsidian-cyan",name:"داكن وسماوي",color:"#070c12",color2:"#22d3ee"},
+  {id:"duo-espresso-rose",name:"إسبريسو ووردي",color:"#140b0e",color2:"#fb7185"},
+  {id:"duo-indigo-lime",name:"نيلي وليموني",color:"#0b0e1c",color2:"#a3e635"}
 ];
 
 /* 8 أشكال عرض مميزة */
@@ -1085,7 +1156,10 @@ function applyLayout(id){
 function renderThemeGrid(){
   const cur=localStorage.getItem(THEME_KEY)||"navy-crest",box=document.getElementById("themeGrid");
   if(!box)return;
-  box.innerHTML=THEMES.map(t=>`<button class="opt-card ${t.id===cur?"active":""}" onclick="applyTheme('${t.id}')"><span class="dot" style="background:${t.color}"></span><span>${t.name}</span></button>`).join("");
+  box.innerHTML=THEMES.map(t=>{
+    const bg=t.color2?`linear-gradient(135deg, ${t.color} 50%, ${t.color2} 50%)`:t.color;
+    return `<button class="opt-card ${t.id===cur?"active":""}" onclick="applyTheme('${t.id}')"><span class="dot" style="background:${bg}"></span><span>${t.name}</span></button>`;
+  }).join("");
 }
 function renderLayoutGrid(){
   const cur=localStorage.getItem(LAYOUT_KEY)||"classic",box=document.getElementById("layoutGrid");
@@ -1983,4 +2057,3 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 </script>
 </body>
 </html>
-```
