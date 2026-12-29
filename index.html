@@ -399,6 +399,7 @@ button { cursor:pointer; border:0; }
 .btn.full { width:100%; margin-top:8px; }
 .btn.green { background:var(--green); color:#fff; box-shadow:none; }
 .btn.red { background:var(--red); color:#fff; box-shadow:none; }
+.btn.wa { background:#128c7e; color:#fff; box-shadow:none; }
 .btn.orange { background:var(--orange); color:#fff; box-shadow:none; }
 .btn.light { background:var(--surface-2); color:var(--ink); border:1px solid var(--line); box-shadow:none; }
 label { display:block; font-size:11.5px; color:var(--muted); font-weight:700; margin-top:6px; }
@@ -1185,6 +1186,67 @@ function overdueBadgeHTML(s){
   if(days<=0)return "";
   return `<span class="chip due">⏳ متأخر ${days} يوم</span>`;
 }
+function daysUntilNextDue(s){
+  if(isLump(s) || s.excluded) return null;
+  if(dueMonths(s) > 0) return 0;
+  const start = new Date(s.date + "T12:00:00");
+  if(isNaN(start)) return null;
+  const nextMonthIndex = Number(s.paid || 0) + 1;
+  const y = start.getFullYear() + Math.floor((start.getMonth() + nextMonthIndex) / 12);
+  const m = (start.getMonth() + nextMonthIndex) % 12;
+  const day = Math.min(start.getDate(), new Date(y, m + 1, 0).getDate());
+  const target = new Date(y, m, day, 12);
+  const now = new Date();
+  now.setHours(12, 0, 0, 0);
+  const diff = Math.ceil((target - now) / 86400000);
+  return Math.max(0, diff);
+}
+function remainingDaysBadgeHTML(s){
+  const rem = daysUntilNextDue(s);
+  if(rem === null || rem === 0) return "";
+  return `<span class="chip" style="background:rgba(29,78,216,.1);color:#1d4ed8;border-color:rgba(29,78,216,.25)">⏱️ باقي ${rem} يوم للاستحقاق</span>`;
+}
+function formatIraqPhone(raw){
+  if(!raw) return "";
+  let digits = String(raw).replace(/\D/g, "");
+  if(!digits) return "";
+  if(digits.startsWith("00")) digits = digits.slice(2);
+  if(digits.startsWith("964")) return digits;
+  if(digits.startsWith("07") && digits.length >= 10) return "964" + digits.slice(1);
+  if(digits.startsWith("7") && digits.length >= 9) return "964" + digits;
+  return digits;
+}
+
+function sendWhatsAppReminder(id){
+  const s = students.find(x => x.id === id);
+  if(!s) return;
+  const rawPhone = (s.guardianPhone || "").trim() || (s.phone || "").trim();
+  const target = (s.guardianPhone || "").trim() ? "ولي أمر الطالب" : "الطالب";
+  if(!rawPhone) return showToast("لا يوجد رقم هاتف مسجل للطالب أو ولي الأمر.");
+  const phone = formatIraqPhone(rawPhone);
+  if(!phone) return showToast("رقم الهاتف غير صالح.");
+
+  const due = totalDueFor(s);
+  const daysLate = overdueDays(s);
+  const daysLeft = daysUntilNextDue(s);
+  const planName = isLump(s) ? "المقطوعة" : "الشهري";
+
+  let msg = `تحية طيبة ${target} (${s.name}) - صف ${s.grade}،\n`;
+  msg += `نود تذكيركم من دورات الرياضيات (الأستاذ كريم جابر) - نظام ${planName}:\n`;
+  if(due > 0){
+    msg += `• المبلغ المستحق حالياً: ${money(due)}\n`;
+    if(daysLate > 0) msg += `• حالة التأخير: متأخر ${daysLate} يوم\n`;
+  } else if(daysLeft !== null && daysLeft > 0){
+    msg += `• باقي ${daysLeft} يوم على موعد استحقاق الشهر القادم (الأجرة: ${money(s.fee)}).\n`;
+  } else {
+    msg += `• نود متابعة وضع التسديد الخاص بكم.\n`;
+  }
+  msg += `شكراً لتعاونكم معنا.`;
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank", "noopener");
+}
+
 function openAllStudents(){
   currentFilter={type:"all",grade:""};
   document.getElementById("listTitle").textContent="جميع الطلاب (الأقرب للتسديد)";
@@ -1227,7 +1289,7 @@ function showAlerts(){
     isLump(s)
       ?`<button class="btn green small" onclick="payLump('${s.id}')">تسديد مقطوعة</button>`
       :`<button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}`
-  }</div></div>`;
+  }<button class="btn wa small" onclick="sendWhatsAppReminder('${s.id}')">💬 واتساب</button></div></div>`;
   }).join(""):'<div class="empty">لا توجد تنبيهات مالية حالياً</div>';
 }
 
@@ -1268,7 +1330,7 @@ function renderStudents(filter){
   if(!arr.length){list.innerHTML='<div class="empty">لا يوجد طلاب في هذا العرض</div>';return;}
   list.innerHTML=arr.map(s=>{
     const lumpMode=isLump(s);
-    const due=dueMonths(s),total=totalDueFor(s),days=overdueDays(s);
+    const due=dueMonths(s),total=totalDueFor(s),days=overdueDays(s),remDays=daysUntilNextDue(s);
     const planChip=lumpMode?'<span class="chip plan-lump">💎 مقطوعة</span>':'<span class="chip plan-monthly">🗓️ شهري</span>';
     return `<article class="student-card ${s.excluded?"excluded":""} ${total>0?"overdue":""}">
       <div class="student-top">
@@ -1278,6 +1340,7 @@ function renderStudents(filter){
           <span class="chip">📅 ${escapeHTML(s.date)}</span>
           <span class="chip ${total>0?"due":"ok"}">${total>0?"متبقي: "+money(total):"خالص"}</span>
           ${overdueBadgeHTML(s)}
+          ${remainingDaysBadgeHTML(s)}
           ${s.excluded?`<span class="chip excl">مستبعد ${escapeHTML(s.excludedDate)}</span>`:""}
         </div>
       </div>
@@ -1291,13 +1354,14 @@ function renderStudents(filter){
             <div class="metric"><small>الأشهر المستحقة</small><b>${due}</b></div>
             <div class="metric"><small>الدين المتبقي</small><b>${money(s.debtBalance)}</b></div>`
         }
-        <div class="metric"><small>التأخير</small><b>${days>0?days+" يوم":"لا يوجد"}</b></div>
+        <div class="metric"><small>${days>0?"التأخير":"المتبقي للاستحقاق"}</small><b>${days>0?days+" يوم":(remDays!==null?remDays+" يوم":"—")}</b></div>
       </div>
       <div class="actions">
         ${lumpMode
           ?(lumpRemaining(s)>0?`<button class="btn green small" onclick="payLump('${s.id}')">تسديد مقطوعة</button>`:"")
           :`<button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}`
         }
+        <button class="btn wa small" onclick="sendWhatsAppReminder('${s.id}')">💬 تذكير واتساب</button>
         <button class="btn orange small" onclick="toggleExclude('${s.id}')">${s.excluded?"إلغاء الاستبعاد":"استبعاد"}</button>
         <button class="btn light small" onclick="openStudentModal('${s.id}')">تعديل</button>
         <button class="btn red small" onclick="deleteStudent('${s.id}')">حذف</button>
@@ -1311,7 +1375,7 @@ function openProfile(id){currentStudentId=id;renderProfile(id);showView("profile
 function infoBox(l,v){return `<div class="info-box"><small>${l}</small><b>${escapeHTML(v||"غير مضاف")}</b></div>`;}
 function renderProfile(id){
   const s=students.find(x=>x.id===id);if(!s)return;
-  const lumpMode=isLump(s),due=dueMonths(s),total=totalDueFor(s),days=overdueDays(s);
+  const lumpMode=isLump(s),due=dueMonths(s),total=totalDueFor(s),days=overdueDays(s),remDays=daysUntilNextDue(s);
   document.getElementById("profileContent").innerHTML=`<div class="surface-card">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
       <h2 style="margin:0">${escapeHTML(s.name)}</h2>
@@ -1319,6 +1383,7 @@ function renderProfile(id){
         <span class="chip ${lumpMode?"plan-lump":"plan-monthly"}">${lumpMode?"💎 مقطوعة":"🗓️ نظام شهري"}</span>
         <span class="chip ${total>0?"due":"ok"}">${total>0?"متبقي: "+money(total):"خالص"}</span>
         ${overdueBadgeHTML(s)}
+        ${remainingDaysBadgeHTML(s)}
       </div>
     </div>
     <div class="profile-grid">
@@ -1328,7 +1393,7 @@ function renderProfile(id){
         ?`${infoBox("مبلغ المقطوعة",money(s.lumpTotal))}${infoBox("المدفوع",money(s.lumpPaid))}${infoBox("المتبقي",money(lumpRemaining(s)))}`
         :`${infoBox("الأجرة الشهرية",money(s.fee))}${infoBox("الأشهر المستحقة",due)}${infoBox("الدين المتبقي",money(s.debtBalance))}`
       }
-      ${infoBox("أيام التأخير",days>0?days+" يوم":"لا يوجد")}
+      ${infoBox(days>0?"أيام التأخير":"المتبقي للاستحقاق",days>0?days+" يوم":(remDays!==null?remDays+" يوم":"لا يوجد"))}
       ${infoBox("هاتف الطالب",s.phone)}
       ${infoBox("هاتف ولي الأمر",s.guardianPhone)}
       ${infoBox("المدرسة",s.school)}
@@ -1340,7 +1405,8 @@ function renderProfile(id){
         ?(lumpRemaining(s)>0?`<button class="btn green small" onclick="payLump('${s.id}')">تسديد مقطوعة</button>`:"")
         :`<button class="btn green small" onclick="payMonthly('${s.id}')">تسديد أجرة</button>${s.debtBalance>0?`<button class="btn red small" onclick="payDebt('${s.id}')">تسديد دين</button>`:""}`
       }
-      <button class="btn orange small" onclick="toggleExclude('${s.id}')">${s.excluded?"إلغاء الاستبعاد":"استبعاد"}</button>
+      <button class="btn wa small" onclick="sendWhatsAppReminder('${s.id}')">💬 تذكير واتساب</button>
+        <button class="btn orange small" onclick="toggleExclude('${s.id}')">${s.excluded?"إلغاء الاستبعاد":"استبعاد"}</button>
       <button class="btn light small" onclick="openStudentModal('${s.id}')">تعديل</button>
       <button class="btn red small" onclick="deleteStudent('${s.id}')">حذف</button>
     </div>
@@ -1474,8 +1540,9 @@ document.getElementById("homeSearch").addEventListener("input",function(){
   if(!q){box.classList.add("hidden");return;}
   const found=students.filter(s=>(s.name||"").toLowerCase().includes(q)||(s.grade||"").toLowerCase().includes(q)).slice(0,8);
   box.innerHTML=found.length?found.map(s=>{
-    const days=overdueDays(s);
-    return `<button class="search-item" onclick="openProfile('${s.id}')"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.grade)} • ${isLump(s)?"مقطوعة":"شهري"} • ${money(totalDueFor(s))}${days>0?" • متأخر "+days+" يوم":""}</small></button>`;
+    const days=overdueDays(s),remDays=daysUntilNextDue(s);
+    const statusText=days>0?` • متأخر ${days} يوم`:(remDays!==null&&remDays>0?` • باقي ${remDays} يوم`:"");
+    return `<button class="search-item" onclick="openProfile('${s.id}')"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.grade)} • ${isLump(s)?"مقطوعة":"شهري"} • ${money(totalDueFor(s))}${statusText}</small></button>`;
   }).join(""):`<div class="empty">لا توجد نتائج</div>`;
   box.classList.remove("hidden");
 });
