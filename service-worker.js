@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "dawrati-v6";
+const CACHE_NAME = "dawrati-v7";
 
 const FILES_TO_CACHE = [
   "./",
@@ -16,12 +15,11 @@ self.addEventListener("install", event => {
         try {
           await cache.add(file);
         } catch (error) {
-          console.log("Cache file:", file, error);
+          console.warn("Cache file failed:", file, error);
         }
       }
     })
   );
-
   self.skipWaiting();
 });
 
@@ -35,7 +33,6 @@ self.addEventListener("activate", event => {
       )
     )
   );
-
   self.clients.claim();
 });
 
@@ -43,7 +40,6 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-
   if (url.origin !== self.location.origin) return;
 
   if (event.request.mode === "navigate") {
@@ -53,14 +49,15 @@ self.addEventListener("fetch", event => {
           if (response.ok) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(cache =>
-              cache.put("./index.html", copy)
+              cache.put(event.request, copy)
             );
           }
           return response;
         })
         .catch(async () => {
-          return await caches.match("./index.html") ||
-                 await caches.match("./");
+          return (await caches.match(event.request)) ||
+                 (await caches.match("./index.html")) ||
+                 (await caches.match("./"));
         })
     );
     return;
@@ -68,30 +65,21 @@ self.addEventListener("fetch", event => {
 
   event.respondWith(
     caches.match(event.request).then(async cached => {
-      if (cached) {
-        fetch(event.request).then(response => {
+      const networkFetch = fetch(event.request)
+        .then(response => {
           if (response.ok) {
             caches.open(CACHE_NAME).then(cache =>
               cache.put(event.request, response.clone())
             );
           }
-        }).catch(() => {});
+          return response;
+        })
+        .catch(() => null);
 
-        return cached;
-      }
+      if (cached) return cached;
 
-      try {
-        const response = await fetch(event.request);
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put(event.request, copy)
-          );
-        }
-        return response;
-      } catch (error) {
-        return Response.error();
-      }
+      const networkResponse = await networkFetch;
+      return networkResponse || Response.error();
     })
   );
 });
