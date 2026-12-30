@@ -330,9 +330,14 @@ button { cursor:pointer; border:0; }
   backdrop-filter:blur(8px);
   color:#fff;
 }
-.p-circle.p-sat:hover {
+.p-circle.p-sat[role="button"] { cursor:pointer; }
+.p-circle.p-sat[role="button"]:hover {
   transform:translate(-50%, -50%) scale(1.06);
   box-shadow:0 16px 32px rgba(0,0,0,.45), 0 0 18px rgba(245,220,130,.35);
+}
+.p-circle.p-sat[role="button"]:focus-visible {
+  outline:3px solid var(--gold-2);
+  outline-offset:3px;
 }
 .p-sat .p-ico { font-size:18px; line-height:1; margin-bottom:2px; }
 .p-sat .p-val {
@@ -799,7 +804,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
         </div>
 
         <!-- الدوائر الأربع المحيطة (إحصائيات عامة) -->
-        <div class="p-circle p-sat p-top" onclick="openAllStudents()">
+        <div class="p-circle p-sat p-top" role="button" tabindex="0" onclick="openAllStudents()">
           <span class="p-ico">👥</span>
           <strong class="p-val" id="homePCount">0</strong>
           <small class="p-lbl">عدد الطلاب الكلي</small>
@@ -811,7 +816,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
           <small class="p-lbl">الاستحقاق الكلي الشهري</small>
         </div>
 
-        <div class="p-circle p-sat p-bottom-left" onclick="showAlerts()">
+        <div class="p-circle p-sat p-bottom-left" role="button" tabindex="0" onclick="showAlerts()">
           <span class="p-ico">⏳</span>
           <strong class="p-val" id="homePCurrentDue">0 د.ع</strong>
           <small class="p-lbl">الاستحقاق الحالي</small>
@@ -1039,6 +1044,7 @@ body.printing { background:#fff !important; color:#000 !important; padding:0 !im
           <small>دفع مبلغ الدورة كامل دون مطالبة بتسديد كل شهر.</small>
         </button>
       </div>
+      <div id="planSwitchNote" class="warn-box hidden" style="margin-bottom:8px;font-size:11.5px"></div>
 
       <label>اسم الطالب (إجباري)</label><input id="name" required placeholder="اكتب اسم الطالب">
       <label>الصف الدراسي (إجباري)</label><input id="grade" list="gradeOptions" required placeholder="مثلاً: الثالث المتوسط"><datalist id="gradeOptions"></datalist>
@@ -1246,7 +1252,6 @@ function goHome(){
   document.getElementById("homeSearchResults").classList.add("hidden");
 }
 window.addEventListener("popstate", (e)=>{
-  // إغلاق النوافذ المفتوحة أولاً عند الضغط على زر الرجوع في الهاتف
   const openModals=["studentModal","payModal","receiptModal","iconModal","themeModal","confirmModal"].filter(id=>!document.getElementById(id).classList.contains("hidden"));
   if(openModals.length){
     openModals.forEach(id=>document.getElementById(id).classList.add("hidden"));
@@ -1267,6 +1272,15 @@ window.addEventListener("popstate", (e)=>{
   }else{
     applyViewDOM("homeView");
     renderHome();
+  }
+});
+
+/* دعم الكيبورد للدوائر التفاعلية */
+document.addEventListener("keydown",(e)=>{
+  const target=e.target.closest?.('.p-circle.p-sat[role="button"]');
+  if(target && (e.key==="Enter" || e.key===" ")){
+    e.preventDefault();
+    target.click();
   }
 });
 
@@ -1352,7 +1366,7 @@ function openAppearanceModal(mode="layout"){
 function closeThemeModal(){document.getElementById("themeModal").classList.add("hidden");}
 
 let pendingConfirmAction=null;
-function openConfirmModal({title,message,danger=false,btnText="تأكيد التنفيذ",btnClass="",inputLabel="",inputType="text",inputValue="",onConfirm}){
+function openConfirmModal({title,message,danger=false,btnText="تأكيد التنفيذ",btnClass="",inputLabel="",inputType="text",inputMin="",inputStep="",inputValue="",onConfirm}){
   document.getElementById("confirmTitle").textContent=title;
   const box=document.getElementById("confirmBody");
   box.textContent=message;
@@ -1363,6 +1377,13 @@ function openConfirmModal({title,message,danger=false,btnText="تأكيد الت
     wrap.classList.remove("hidden");
     document.getElementById("confirmInputLabel").textContent=inputLabel;
     inp.type=inputType;
+    if(inputType==="number"){
+      inp.min=inputMin||"1";
+      inp.step=inputStep||"1";
+    }else{
+      inp.removeAttribute("min");
+      inp.removeAttribute("step");
+    }
     inp.value=inputValue;
   }else{
     wrap.classList.add("hidden");
@@ -1424,7 +1445,6 @@ let grades=[];try{grades=JSON.parse(localStorage.getItem(GRADES_KEY)||"[]");if(!
 let gradeIcons={};try{gradeIcons=JSON.parse(localStorage.getItem(ICONS_KEY)||"{}")||{};}catch(e){gradeIcons={};}
 let currentFilter={type:"all",grade:""},currentStudentId=null,archiveStatusFilter="all";
 
-/* ====== توحيد مصدر حساب إجمالي التسديدات ====== */
 function paidAmountForStudent(s){
   if(s.history && s.history.length){
     return s.history.reduce((sum,p)=>sum+Number(p.amount||0),0);
@@ -1509,7 +1529,6 @@ function renderHome(){
   const totalCurrentDue=students.reduce((a,s)=>a+totalDueFor(s),0);
   const totalPaidAll=students.reduce((a,s)=>a+paidAmountForStudent(s),0);
 
-  // تحديث الدوائر الخماسية في الواجهة الرئيسية
   document.getElementById("homePCount").textContent=totalCount;
   document.getElementById("homePMonthly").textContent=money(totalMonthlyIncome);
   document.getElementById("homePCurrentDue").textContent=money(totalCurrentDue);
@@ -1609,9 +1628,23 @@ function selectBillingPlan(plan){
   document.getElementById("lumpFeeWrap").classList.toggle("hidden",!isLumpPlan);
   document.getElementById("fee").required=!isLumpPlan;
   document.getElementById("lumpTotal").required=isLumpPlan;
+
+  const editId=document.getElementById("editStudentId").value;
+  const noteEl=document.getElementById("planSwitchNote");
+  if(editId){
+    const s=students.find(x=>x.id===editId);
+    if(s && (s.billingPlan||"monthly")!==(isLumpPlan?"lump":"monthly") && s.history?.length){
+      noteEl.textContent="تنبيه: تغيير نظام الدفع لطالب يملك سجل دفعات قد يبقي الدفعات السابقة في السجل لأغراض التدقيق.";
+      noteEl.classList.remove("hidden");
+    }else{
+      noteEl.classList.add("hidden");
+    }
+  }else{
+    noteEl.classList.add("hidden");
+  }
 }
 
-/* ====== الأرشيف مع إظهار اسم المدرسة + استرجاع المحذوف ====== */
+/* ====== الأرشيف ====== */
 function openArchive(){
   archiveStatusFilter="all";
   document.getElementById("archiveSearch").value="";
@@ -1948,7 +1981,7 @@ function openReceipt(studentId, paymentId){
 function closeReceiptModal(){document.getElementById("receiptModal").classList.add("hidden");}
 function printReceipt(){
   const content=document.getElementById("receiptContent").innerHTML;
-  const w=window.open("","_blank","width=480,height=640");
+  const w=window.open("","_blank","width=480,height=640,noopener");
   if(!w)return window.print();
   w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>إيصال تسديد</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:20px;color:#111}.receipt-head{text-align:center;border-bottom:1px solid #ccc;padding-bottom:10px;margin-bottom:10px}.receipt-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;font-size:14px}</style></head><body>${content}</body></html>`);
   w.document.close(); w.focus(); w.print();
@@ -1975,7 +2008,6 @@ function renderHistoryHTML(s){
 }
 
 function renderStudents(filter){
-  // تحديث واجهة الخمس دوائر الخاصة بالصف فقط عند الدخول على صف معين
   const gHero=document.getElementById("gradePentagonHero");
   if(filter.type==="grade" && filter.grade){
     const gStudents=students.filter(s=>s.grade===filter.grade);
@@ -2160,7 +2192,7 @@ function payLump(id){
     title:"💎 تأكيد تسديد مقطوعة",
     message:`الطالب: ${s.name} • مبلغ المقطوعة الكلي: ${money(s.lumpTotal)} • المتبقي: ${money(rem)}.`,
     btnText:"تأكيد التسديد",btnClass:"green",
-    inputLabel:"المبلغ المدفوع (دينار):",inputType:"number",inputValue:String(rem),
+    inputLabel:"المبلغ المدفوع (دينار):",inputType:"number",inputMin:"1",inputStep:"1",inputValue:String(rem),
     onConfirm:(raw)=>{
       const amount=Number(raw);
       if(!Number.isFinite(amount)||amount<=0||amount>rem)return showToast("مبلغ غير صحيح.");
@@ -2205,7 +2237,7 @@ function payDebt(id){
     title:"⚠️ تحذير: تأكيد تسديد دين",
     message:`أنت على وشك تسجيل دفعة من دين الطالب "${s.name}" (المتبقي: ${money(s.debtBalance)}).`,
     btnText:"تأكيد تسديد الدين",btnClass:"red",
-    inputLabel:"مبلغ تسديد الدين (دينار):",inputType:"number",inputValue:String(s.debtBalance),
+    inputLabel:"مبلغ تسديد الدين (دينار):",inputType:"number",inputMin:"1",inputStep:"1",inputValue:String(s.debtBalance),
     onConfirm:(raw)=>{
       const amount=Number(raw);
       if(!Number.isFinite(amount)||amount<=0||amount>s.debtBalance)return showToast("مبلغ غير صحيح.");
@@ -2225,10 +2257,15 @@ function deleteStudent(id){
     message:`سيتم حذف الطالب "${s.name}" من القوائم النشطة ونقل سجله إلى الأرشيف كطالب محذوف.`,
     danger:true,btnText:"تأكيد الحذف",btnClass:"red",
     onConfirm:()=>{
+      const wasProfile=!document.getElementById("profileView").classList.contains("hidden")&&currentStudentId===id;
       deletedStudents.push({...s,deletedDate:today()});
       students=students.filter(x=>x.id!==id);
+      if(wasProfile)currentStudentId=null;
       save(); showToast("تم حذف الطالب وحفظه في الأرشيف.");
-      if(!document.getElementById("profileView").classList.contains("hidden"))history.back();
+      if(wasProfile){
+        showView("listView",false);
+        renderStudents(currentFilter);
+      }
     }
   });
 }
